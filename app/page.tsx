@@ -426,7 +426,7 @@ export default function Home() {
           <div className="summit-wordmark">
             <img src={sitePath("/images/business-summit-logo.png")} alt="Business Summit – South Korea" width={880} height={328} fetchPriority="high" />
           </div>
-          <h1 className="hero-event-title">Business Summit<span>South Korea</span></h1>
+
           <a className="hero-organizer-stack" href="#partners">
             <span>Organised by</span>
             <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry" width={700} height={340} />
@@ -452,6 +452,15 @@ export default function Home() {
         <div className="hero-manifesto" aria-label="Connect. Build. Grow.">
           <span>Connect</span><i /><span>Build</span><i /><span>Grow</span>
         </div>
+      </section>
+
+      <section className="summit-title-band" aria-labelledby="summit-title">
+        <div className="summit-flags">
+          <img src={sitePath("/images/flag-lk.png")} alt="Sri Lanka" />
+          <span aria-hidden="true" />
+          <img src={sitePath("/images/flag-kr.png")} alt="South Korea" />
+        </div>
+        <h1 id="summit-title" className="hero-event-title">Business Summit<span>South Korea</span></h1>
       </section>
 
       {/* Feature 4: The Connection Section with Interactive 3D Dark Globe */}
