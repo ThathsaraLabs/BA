@@ -25,10 +25,10 @@ export default function Sponsors() {
           <div className="sponsor-grid">
             {group.items.map((sponsor) => (
               <article className="sponsor-card" key={sponsor.name}>
-                <div className="sponsor-logo"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt="" loading="lazy" /></div>
+                <div className="sponsor-mark mx-auto flex w-fit max-w-full items-center justify-center rounded-lg bg-white p-3"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt="" loading="lazy" /></div>
                 <h4>{sponsor.name}</h4>
                 <p>{sponsor.role}</p>
-                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name + " on Facebook"}>Facebook â†—</a>}
+                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name + " on Facebook"}>Facebook ↗</a>}
               </article>
             ))}
           </div>
