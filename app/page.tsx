@@ -423,9 +423,10 @@ export default function Home() {
 
         <div className="hero-copy">
           <p className="hero-kicker">Daegu, South Korea</p>
-          <h1 className="summit-wordmark">
+          <div className="summit-wordmark">
             <img src={sitePath("/images/business-summit-logo.png")} alt="Business Summit – South Korea" width={880} height={328} fetchPriority="high" />
-          </h1>
+          </div>
+          <h1 className="hero-event-title">Business Summit<span>South Korea</span></h1>
           <a className="hero-organizer-stack" href="#partners">
             <span>Organised by</span>
             <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry" width={700} height={340} />
