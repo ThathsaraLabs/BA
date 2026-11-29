@@ -155,3 +155,17 @@
 @keyframes destination-pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(2.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .journey-distance-hero, .journey-distance-orbit, .journey-destination-pulse { animation: none; } }
 .journey-page.journey-embedded { min-height: auto; padding-top: 24px; }
+.naver-planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .52fr); gap: 24px; align-items: center; padding: clamp(16px, 3vw, 30px); margin-bottom: 16px; }
+.naver-planner h2 { margin: 0; font-size: clamp(23px, 3vw, 32px); }
+.naver-planner p { color: var(--journey-muted); line-height: 1.5; margin-block: 8px 12px; }
+.naver-planner label { display: block; font-weight: 600; margin-bottom: 6px; }
+.naver-planner input { width: 100%; min-height: 46px; background: transparent; color: inherit; border: 1px solid var(--journey-muted); border-radius: 8px; padding: 10px; font-size: 16px; }
+.naver-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 14px; margin-block: 9px; }
+.naver-tools :is(a, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; cursor: pointer; }
+.naver-tools .naver-open { background: #08764e; color: #fff; font-weight: 700; border-radius: 8px; padding: 8px 13px; text-decoration: none; }
+.naver-route-preview { display: flex; align-items: center; gap: 13px; color: #fff; padding: 24px 16px; border-radius: 12px; background: linear-gradient(140deg, #163a34, #08251e); }
+.naver-route-track { flex: 1; height: 3px; position: relative; background: #9bd1ac80; }
+.naver-route-track i { position: absolute; top: 50%; left: 100%; transform: translate(-50%, -50%); border-radius: 50%; width: 12px; height: 12px; background: #83edac; box-shadow: 0 0 14px #8af2ac; }
+@media (prefers-reduced-motion: no-preference) { .naver-route-track i { animation: naver-travel 1.25s ease-in-out both; } }
+@keyframes naver-travel { from { left: 0; } to { left: 100%; } }
+@media (max-width: 660px) { .naver-planner { grid-template-columns: minmax(0, 1fr); gap: 12px; } .naver-route-preview { padding-block: 15px; } }

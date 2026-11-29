@@ -6,6 +6,7 @@ import {
   MapPin, RotateCcw, TrainFront,
 } from "lucide-react";
 import boundary from "./korea-boundary.json";
+import NaverPlanner from "./naver-planner";
 import {
   campusDirections, cities, dongdaegu, expressBusTickets, intercityBusTickets,
   kakaoRoute, straightLineKm, trainTickets, venue,
@@ -172,6 +173,7 @@ export default function RoutePlanner() {
           <div className="journey-event"><MapPin size={19} /><span>Bokhyeon Campus, Daegu<small>13 December 2026</small></span></div>
         </section>
 
+        <NaverPlanner />
         <div className="journey-layout">
           <section className="journey-panel journey-controls" aria-labelledby="journey-controls-heading">
             <h2 id="journey-controls-heading">Plan your journey</h2>
