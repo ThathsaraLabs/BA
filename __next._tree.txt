@@ -2,4 +2,4 @@
 :HL["/BA/_next/static/css/7289bf9ce6783b41.css","style"]
 :HL["/BA/_next/static/css/47a410978b691c3b.css","style"]
 :HL["/BA/images/daegu-portal-v1.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"1r7PQCjLeXNn4ULV2vVYF"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"87iSEI-5eVTdp6sOevrO-"}

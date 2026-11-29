@@ -397,7 +397,7 @@ export default function Home() {
           <button onClick={() => scrollTo("speakers")}>Speakers</button>
           <button onClick={() => scrollTo("partners")}>Organizer</button>
           <a className="nav-travel" href="#travel" onClick={() => setMenuOpen(false)}>Travel</a>
-          <a href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
+          <a className="nav-travel" href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
           <a className="nav-cta" href={TICKET_URL}>
             Tickets <ArrowRight size={16} />
           </a>
