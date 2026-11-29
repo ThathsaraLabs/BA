@@ -607,3 +607,29 @@ html[data-theme="light"] .experience .sponsors-section {
 @media (max-width: 520px) {
   .sponsor-grid, .sponsor-group-primary .sponsor-grid { grid-template-columns: 1fr; }
 }
+
+.sponsors-section .sponsor-card {
+  padding: 0 0 22px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.sponsors-section .sponsor-logo {
+  border-radius: 0;
+  padding: 26px;
+  min-height: 170px;
+  align-items: center;
+}
+.sponsors-section .sponsor-logo img {
+  height: 110px;
+  max-width: 230px;
+}
+.sponsors-section .sponsor-group-primary .sponsor-logo { min-height: 210px; }
+.sponsors-section .sponsor-group-primary .sponsor-logo img { height: 150px; max-width: 290px; }
+.sponsors-section .sponsor-card :is(h4, p, a) { margin-left: 22px; margin-right: 22px; }
+.sponsors-section .sponsor-card h4 { margin-top: 22px; }
+.sponsors-section .sponsor-card a { padding-top: 12px; }
+.sponsors-section .sponsor-group:last-of-type .sponsor-grid { grid-template-columns: minmax(0, 380px); }
+@media (max-width: 520px) {
+  .sponsors-section .sponsor-logo, .sponsors-section .sponsor-group-primary .sponsor-logo { min-height: 160px; }
+  .sponsors-section .sponsor-group-primary .sponsor-logo img { height: 115px; }
+}
