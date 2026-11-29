@@ -512,3 +512,4 @@ html[data-theme="light"] .globe-distance small { color: #4d5c70; }
 .globe-path-distance small { display: block; color: #f4bac3; font-size: 10px; margin-top: 3px; }
 .experience .summit-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 .experience .developer-credit { min-height: 44px; }
+.experience .programme-card-shell:last-child .programme-photo-card > img { height: auto; aspect-ratio: 800 / 437; object-fit: contain; object-position: center; background: #111824; }

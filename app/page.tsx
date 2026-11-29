@@ -485,7 +485,7 @@ export default function Home() {
           {programmeData.map((prog, idx) => (
             <div className="programme-card-shell" data-reveal key={prog.day}>
               <div className="programme-photo-card" onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
-                <img src={sitePath(idx === 0 ? "/images/networking-premium-v1.webp" : "/images/workshop-premium-v1.webp")} alt={idx === 0 ? "Illustration of professionals sharing ideas at a business networking session" : "Illustration of an interactive business workshop"} width={1536} height={1024} loading="lazy" />
+                <img src={sitePath(idx === 0 ? "/images/networking-premium-v1.webp" : "/images/summit-speakers-programme.webp")} alt={idx === 0 ? "Illustration of professionals sharing ideas at a business networking session" : "Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={idx === 0 ? 1536 : 800} height={idx === 0 ? 1024 : 437} loading="lazy" />
                 <div className="programme-card-copy">
                   <span className="programme-date">{idx === 0 ? "12" : "13"} December <i /></span>
                   <h3>{idx === 0 ? <>Business Networking<br />Meeting</> : <>Business Advisor<br />Business Summit</>}</h3>
