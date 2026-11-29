@@ -2,6 +2,7 @@
 
 import { sitePath } from "./site-path";
 import RoutePlanner from "./travel/route-planner";
+import Sponsors from "./sponsors";
 import "./travel/travel.css";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -818,6 +819,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Sponsors />
       <RoutePlanner />
 
       {/* Footer */}
@@ -833,6 +835,7 @@ export default function Home() {
             <h2>Explore the summit</h2>
             <a href="#programme">Programme</a>
             <a href="#speakers">Speakers</a>
+            <a href="#sponsors">Sponsors</a>
             <a href="#travel">Travel Guide</a>
           </nav>
           <div className="summit-footer-group">
