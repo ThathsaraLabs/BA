@@ -633,3 +633,32 @@ html[data-theme="light"] .experience .sponsors-section {
   .sponsors-section .sponsor-logo, .sponsors-section .sponsor-group-primary .sponsor-logo { min-height: 160px; }
   .sponsors-section .sponsor-group-primary .sponsor-logo img { height: 115px; }
 }
+
+.sponsors-section > h2 {
+  font-size: clamp(42px, 5.6vw, 76px);
+  line-height: .99;
+  letter-spacing: -.064em;
+  font-weight: 400;
+}
+.sponsors-section .sponsor-logo,
+.sponsors-section .sponsor-group-primary .sponsor-logo {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  min-height: 0;
+  margin: 22px auto 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.sponsors-section .sponsor-logo img,
+.sponsors-section .sponsor-group-primary .sponsor-logo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+.sponsors-section .sponsor-group-primary .sponsor-logo img { max-height: 185px; }
+@media (max-width: 820px) {
+  .sponsors-section > h2 { font-size: clamp(38px, 9vw, 66px); }
+}
