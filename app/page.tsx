@@ -717,7 +717,7 @@ export default function Home() {
         <div className="stats" data-reveal>
           <div>
             <b>
-              <span className="stat-num" data-target="2018">
+              <span className="stat-year">
                 2018
               </span>
             </b>
