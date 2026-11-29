@@ -757,3 +757,9 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+.experience #top { scroll-margin-top: 0; }
+.experience .hero .summit-wordmark img { width: 100%; max-height: 160px; object-fit: contain; object-position: left center; box-shadow: none; }
+@media (max-width: 520px) {
+  .experience .hero .summit-wordmark img { max-height: 110px; }
+}

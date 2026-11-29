@@ -392,6 +392,7 @@ export default function Home() {
         </div>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a className="nav-travel" href="#top" onClick={() => setMenuOpen(false)}>Home</a>
           <button onClick={() => scrollTo("story")}>The Event</button>
           <button onClick={() => scrollTo("programme")}>Programme</button>
           <button onClick={() => scrollTo("speakers")}>Speakers</button>
@@ -424,7 +425,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="hero-kicker">Daegu, South Korea</p>
           <div className="summit-wordmark">
-            <img src={sitePath("/images/business-summit-logo.png")} alt="Business Summit – South Korea" width={880} height={328} fetchPriority="high" />
+            <img src={sitePath("/summit-favicon.png")} alt="Business Summit – South Korea" width={3508} height={2481} fetchPriority="high" />
           </div>
 
           <div className="summit-title-band">
