@@ -205,7 +205,7 @@ export function straightLineKm([lon, lat]: Point, [endLon, endLat]: Point) {
   return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-export function kakaoRoute(city: City, mode: Mode) {
+export function kakaoRoute(city: Pick<City, "korean" | "point">, mode: Mode) {
   const location = (name: string, [lon, lat]: Point) =>
     encodeURIComponent(name) + "," + lat + "," + lon;
   const method = mode === "car" ? "car" : "publictransit";

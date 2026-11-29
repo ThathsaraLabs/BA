@@ -157,3 +157,41 @@
 .journey-page.journey-embedded { min-height: auto; padding-top: 24px; }
 .journey-choice label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
 .journey-choice select { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--journey-line); border-radius: 8px; color: var(--journey-text); background: var(--journey-panel); font-size: 16px; }
+
+.address-planner {
+  margin-bottom: 20px;
+  padding: clamp(16px, 3vw, 30px);
+}
+.address-planner h3 { margin: 0 0 16px; font-size: clamp(21px, 3vw, 30px); }
+.address-planner label { display: block; margin-bottom: 7px; }
+.address-search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.address-search-row input, .address-search-row button, .address-matches button, .address-change {
+  min-height: 46px;
+  border: 1px solid var(--journey-line);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font: inherit;
+}
+.address-search-row input, .address-matches button, .address-change {
+  background: var(--journey-bg);
+  color: var(--journey-text);
+}
+.address-search-row button { background: #cf1238; color: white; font-weight: 650; }
+.address-search-row button:disabled { opacity: .65; }
+.address-planner [role="status"]:empty { display: none; }
+.address-planner p { color: var(--journey-muted); margin: 8px 0; line-height: 1.5; }
+.address-matches { list-style: none; padding: 0; display: grid; gap: 7px; }
+.address-matches button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.address-summary, .address-options { display: grid; gap: 12px; margin-top: 18px; }
+.address-summary { grid-template-columns: 1fr auto; overflow-wrap: anywhere; }
+.address-summary strong { font-size: 19px; }
+.address-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.address-options article { display: flex; flex-direction: column; padding: 14px; border: 1px solid var(--journey-line); border-radius: 10px; }
+.address-options h4 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.address-options a { display: flex; align-items: center; gap: 5px; min-height: 44px; margin-top: auto; text-decoration: underline; text-underline-offset: 3px; }
+.address-change { margin-top: 14px; }
+.address-credit { display: block; margin-top: 12px; color: var(--journey-muted); }
+.address-credit a { text-decoration: underline; }
+@media (max-width: 560px) {
+  .address-search-row, .address-summary, .address-options { grid-template-columns: 1fr; }
+}

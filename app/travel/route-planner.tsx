@@ -5,6 +5,7 @@ import {
   ArrowRight, ArrowUpRight, Bus, CarFront, Check, Copy,
   MapPin, RotateCcw, TrainFront,
 } from "lucide-react";
+import AddressPlanner from "./address-planner";
 import boundary from "./korea-boundary.json";
 import {
   campusDirections, cities, dongdaegu, expressBusTickets, intercityBusTickets,
@@ -171,6 +172,8 @@ export default function RoutePlanner() {
           </div>
           <div className="journey-event"><MapPin size={19} /><span>Bokhyeon Campus, Daegu<small>13 December 2026</small></span></div>
         </section>
+
+        <AddressPlanner />
 
         <div className="journey-layout">
           <section className="journey-panel journey-controls" aria-labelledby="journey-controls-heading">
