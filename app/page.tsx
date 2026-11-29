@@ -819,8 +819,8 @@ export default function Home() {
         </div>
       </section>
 
-      <Sponsors />
       <RoutePlanner />
+      <Sponsors />
 
       {/* Footer */}
       <footer id="site-footer" className="summit-footer">

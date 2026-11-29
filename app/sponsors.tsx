@@ -18,18 +18,17 @@ const groups = [
 export default function Sponsors() {
   return (
     <section id="sponsors" className="section sponsors-section" aria-labelledby="sponsors-heading">
-      <div className="section-label">Our partners</div>
       <h2 id="sponsors-heading">Sponsors</h2>
-      {groups.map((group) => (
-        <div className="sponsor-group" key={group.title}>
+      {groups.map((group, index) => (
+        <div className={index === 0 ? "sponsor-group sponsor-group-primary" : "sponsor-group"} key={group.title}>
           <h3>{group.title}</h3>
           <div className="sponsor-grid">
             {group.items.map((sponsor) => (
               <article className="sponsor-card" key={sponsor.name}>
-                <div className="sponsor-logo"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt={sponsor.name} loading="lazy" /></div>
+                <div className="sponsor-logo"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt="" loading="lazy" /></div>
                 <h4>{sponsor.name}</h4>
                 <p>{sponsor.role}</p>
-                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer">Visit Facebook ↗</a>}
+                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name + " on Facebook"}>Facebook ↗</a>}
               </article>
             ))}
           </div>

@@ -513,21 +513,97 @@ html[data-theme="light"] .globe-distance small { color: #4d5c70; }
 .experience .summit-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 .experience .developer-credit { min-height: 44px; }
 .experience .programme-card-shell:last-child .programme-photo-card > img { height: auto; aspect-ratio: 800 / 437; object-fit: contain; object-position: center; background: #111824; }
-.experience .sponsors-section { background: #101722; color: #f6eddf; }
-.sponsors-section > h2 { font-size: clamp(42px, 5vw, 72px); margin: 20px 0 35px; }
-.sponsor-group { margin-top: 30px; }
-.sponsor-group > h3, .sponsor-pending h3 { font-size: 16px; margin-bottom: 15px; }
-.sponsor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.sponsor-group:first-of-type .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sponsor-card { border: 1px solid #d2b69240; padding: 20px; border-radius: 12px; background: #171e2c; }
-.sponsor-logo { display: grid; place-items: center; background: #fff; border-radius: 8px; padding: 16px; height: 160px; }
-.sponsor-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.sponsor-card h4 { margin: 18px 0 8px; font-size: 19px; line-height: 1.25; }
-.sponsor-card p, .sponsor-pending p { font-size: 14px; color: #c7c4c1; line-height: 1.5; }
-.sponsor-card a, .sponsor-pending a { display: inline-block; padding-block: 10px; color: #f0cfa5; text-decoration: underline; text-underline-offset: 4px; }
-.sponsor-pending { margin-top: 32px; padding-top: 22px; border-top: 1px solid #d2b69240; }
-html[data-theme="light"] .experience .sponsors-section { background: #f8f6f1; color: #182436; }
-html[data-theme="light"] .sponsor-card { background: #fffdfa; border-color: #c8c0b4; }
-html[data-theme="light"] .sponsors-section :is(p, a, .section-label) { color: #604631; }
-@media (max-width: 760px) { .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .sponsor-grid, .sponsor-group:first-of-type .sponsor-grid { grid-template-columns: 1fr; } }
+.experience .sponsors-section {
+  --sponsor-accent: #eed1a7;
+  --sponsor-border: #d2b69240;
+  --sponsor-surface: #171e2c;
+  --sponsor-muted: #c7c4c1;
+  background: #101722;
+  color: #f6eddf;
+}
+.sponsors-section > h2 {
+  margin: 0 0 clamp(28px, 5vw, 56px);
+  font-size: clamp(38px, 5vw, 68px);
+  text-align: center;
+}
+.sponsor-group + .sponsor-group { margin-top: clamp(28px, 4vw, 48px); }
+.sponsor-group > h3, .sponsor-pending h3 {
+  margin: 0 0 14px;
+  color: var(--sponsor-accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+.sponsor-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sponsor-group > h3::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--sponsor-border);
+}
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.sponsor-group-primary .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--sponsor-border);
+  border-radius: 16px;
+  background: var(--sponsor-surface);
+}
+.sponsor-logo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  background: #fff;
+}
+.sponsor-logo img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 84px;
+  object-fit: contain;
+}
+.sponsor-group-primary .sponsor-logo img { height: clamp(84px, 12vw, 124px); }
+.sponsor-card h4 { margin: 15px 0 5px; font-size: clamp(16px, 2vw, 21px); line-height: 1.25; }
+.sponsor-card p, .sponsor-pending p { margin: 0; color: var(--sponsor-muted); font-size: 14px; line-height: 1.5; }
+.sponsor-card a, .sponsor-pending a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sponsor-accent);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sponsor-card a { margin-top: auto; }
+.sponsor-card a:focus-visible, .sponsor-pending a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sponsor-pending {
+  margin-top: clamp(28px, 4vw, 48px);
+  padding: 18px;
+  border: 1px dashed var(--sponsor-border);
+  border-radius: 12px;
+}
+html[data-theme="light"] .experience .sponsors-section {
+  --sponsor-accent: #674522;
+  --sponsor-border: #c8c0b4;
+  --sponsor-surface: #fffdfa;
+  --sponsor-muted: #4c5360;
+  background: #f8f6f1;
+  color: #182436;
+}
+@media (max-width: 760px) {
+  .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .sponsor-grid, .sponsor-group-primary .sponsor-grid { grid-template-columns: 1fr; }
+}
