@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: "Business Summit – South Korea",
   description: "Business Summit – South Korea takes place on 13 December 2026 at Yeungjin University in Daegu. Organised by Booking Ministry.",
   icons: {
-    icon: sitePath("/favicon.svg"),
-    shortcut: sitePath("/favicon.svg"),
+    icon: sitePath("/summit-favicon.png"),
+    shortcut: sitePath("/summit-favicon.png"),
   },
 };
 
