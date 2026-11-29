@@ -428,14 +428,11 @@ export default function Home() {
             <img src={sitePath("/summit-favicon.png")} alt="Business Summit – South Korea" width={3508} height={2481} fetchPriority="high" />
           </div>
 
-          <div className="summit-title-band">
-            <div className="summit-flags">
-              <img src={sitePath("/images/flag-lk.png")} alt="Sri Lanka" />
-              <span aria-hidden="true" />
-              <img src={sitePath("/images/flag-kr.png")} alt="South Korea" />
-            </div>
-            <h1 id="summit-title" className="hero-event-title">Business Summit<span>South Korea</span></h1>
-          </div>
+          <h1 id="summit-title" className="hero-country-title">
+            <span className="sr-only">Business Summit </span>
+            <img src={sitePath("/images/flag-kr.png")} alt="" width={160} height={107} />
+            <span>South Korea</span>
+          </h1>
           <a className="hero-organizer-stack" href="#partners">
             <span>Organised by</span>
             <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry" width={700} height={340} />
