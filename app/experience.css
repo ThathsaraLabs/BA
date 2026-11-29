@@ -759,7 +759,21 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 }
 
 .experience #top { scroll-margin-top: 0; }
-.experience .hero .summit-wordmark img { width: 100%; max-height: 160px; object-fit: contain; object-position: left center; box-shadow: none; }
-@media (max-width: 520px) {
-  .experience .hero .summit-wordmark img { max-height: 110px; }
+/* Frame the artwork inside the original PNG's transparent canvas. */
+.experience .hero .summit-wordmark {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2748 / 1002;
+  background: #fff;
+  border-radius: 10px;
+}
+.experience .hero .summit-wordmark img {
+  position: absolute;
+  inset: auto;
+  left: -13.83%;
+  top: -73.85%;
+  width: 127.66%;
+  max-width: none;
+  height: auto;
+  box-shadow: none;
 }
