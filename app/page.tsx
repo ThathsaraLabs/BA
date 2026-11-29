@@ -263,7 +263,7 @@ export default function Home() {
       const { desktop, reduce } = context.conditions!;
       if (reduce) {
         mainRef.current?.querySelectorAll<HTMLElement>(".stat-num").forEach((el) => {
-          el.textContent = Number(el.dataset.target || 0).toLocaleString();
+          el.textContent = el.dataset.target ?? "0";
         });
         return;
       }
@@ -320,7 +320,7 @@ export default function Home() {
         gsap.to(obj, {
           val: Number(el.dataset.target || 0), duration: 1.5, ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 94%", once: true },
-          onUpdate: () => { el.textContent = Math.floor(obj.val).toLocaleString(); },
+          onUpdate: () => { el.textContent = String(Math.round(obj.val)); },
         });
       });
       return () => {
@@ -718,7 +718,7 @@ export default function Home() {
           <div>
             <b>
               <span className="stat-num" data-target="2018">
-                0
+                2018
               </span>
             </b>
             <span>Established Year</span>
@@ -726,27 +726,24 @@ export default function Home() {
           <div>
             <b>
               <span className="stat-num" data-target="500">
-                0
-              </span>
-              K+
+                500
+              </span>K+
             </b>
             <span>YouTube Community</span>
           </div>
           <div>
             <b>
               <span className="stat-num" data-target="500">
-                0
-              </span>
-              K+
+                500
+              </span>K+
             </b>
             <span>Facebook Community</span>
           </div>
           <div>
             <b>
               <span className="stat-num" data-target="12">
-                0
-              </span>
-              M+
+                12
+              </span>M+
             </b>
             <span>Monthly Social Reach</span>
           </div>

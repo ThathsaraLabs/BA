@@ -702,3 +702,6 @@ html[data-theme="light"] .experience .sponsors-section {
   .sponsors-section .sponsor-grid, .sponsors-section .sponsor-group:last-of-type .sponsor-grid { grid-template-columns: minmax(0, 1fr); }
   .sponsors-section .sponsor-card { padding: 20px 16px 14px; }
 }
+
+html[data-theme="light"] .experience .stats b { color: #182436; }
+html[data-theme="light"] .experience .stats div > span { color: #4c5360; }

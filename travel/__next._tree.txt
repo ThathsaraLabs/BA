@@ -1,4 +1,4 @@
-:HL["/BA/_next/static/css/fc53be60dcafe857.css","style"]
-:HL["/BA/_next/static/css/2396a60996ed5b25.css","style"]
+:HL["/BA/_next/static/css/2ba0448c9cbc40b7.css","style"]
+:HL["/BA/_next/static/css/10956ef5ccc6ab41.css","style"]
 :HL["/BA/images/daegu-portal-v1.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"travel","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"PUnbERpHe7Y-HCILkuplp"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"travel","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"LvhPwoZPJVJ0ZOfbwgSbC"}
