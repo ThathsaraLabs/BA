@@ -208,7 +208,7 @@ export function straightLineKm([lon, lat]: Point, [endLon, endLat]: Point) {
 export function kakaoRoute(city: Pick<City, "korean" | "point">, mode: Mode) {
   const location = (name: string, [lon, lat]: Point) =>
     encodeURIComponent(name) + "," + lat + "," + lon;
-  const method = mode === "car" ? "car" : "publictransit";
+  const method = mode === "car" ? "car" : "traffic";
   return "https://map.kakao.com/link/by/" + method + "/" +
     location(city.korean, city.point) + "/" + location(venue.korean, venue.point);
 }
