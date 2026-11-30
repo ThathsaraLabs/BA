@@ -1,16 +1,16 @@
 import { sitePath } from "./site-path";
 
 const groups = [
-  { title: "Priority 1 · Primary sponsors", items: [
+  { title: "Primary sponsors", items: [
     { name: "Hanguk Lanka machan", role: "Official Asia Food & Restaurant Partner", image: "hanguk", url: "https://www.facebook.com/share/1Lkn6H9c7S/" },
     { name: "Annyeong K Education & Global Tours", role: "Educational & Global Tours Partner", image: "annyeong", url: "https://www.facebook.com/share/1F366vxQsz/" },
   ] },
-  { title: "Priority 2 · Secondary sponsors", items: [
+  { title: "Secondary sponsors", items: [
     { name: "Seoul Surprises", role: "Official Visa Document Partner", image: "seoul", url: "https://www.facebook.com/share/19jbRodRCi/?mibextid=wwXIfr" },
     { name: "E9 pay Remittance Srilanka", role: "Official Remittance Partner", image: "e9", url: "https://www.facebook.com/share/1DuSpR7xaS/" },
     { name: "Shane Way Solutions", role: "Official Insurance Partner", image: "shane", url: "https://www.facebook.com/share/1BhsHw2jzS/" },
   ] },
-  { title: "Priority 3 · Supporting sponsor", items: [
+  { title: "Supporting sponsor", items: [
     { name: "Helabojun Restaurant", role: "Business Networking Meeting Venue Partner", image: "hela", url: "" },
   ] },
 ];
