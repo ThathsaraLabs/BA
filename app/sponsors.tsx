@@ -21,7 +21,6 @@ export default function Sponsors() {
       <h2 id="sponsors-heading">Sponsors</h2>
       {groups.map((group, index) => (
         <div className={index === 0 ? "sponsor-group sponsor-group-primary" : "sponsor-group"} key={group.title}>
-          <h3>{group.title}</h3>
           <div className="sponsor-grid">
             {group.items.map((sponsor) => (
               <article className="sponsor-card" key={sponsor.name}>
