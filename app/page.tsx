@@ -139,24 +139,7 @@ const speakers: Speaker[] = [
 
 const programmeData = [
   {
-    day: "Day 01",
-    date: "Saturday, 12 December 2026",
-    title: "Business Networking Meeting",
-    badge: "Community & Strategic Connections",
-    time: "15:00 – 19:30 KST",
-    venue: EVENT_VENUE,
-    description:
-      "A high-value networking evening connecting Sri Lankan professionals, entrepreneurs, engineers, and community leaders living across South Korea.",
-    schedule: [
-      { time: "15:00", title: "Arrival, Badge Collection & Welcome Refreshments" },
-      { time: "15:45", title: "Opening Address: Unlocking Sri Lankan Talent & Capital in Korea" },
-      { time: "16:30", title: "Cross-Border Trade & Collaboration: Sri Lanka ↔ South Korea" },
-      { time: "17:30", title: "Interactive Speed-Networking & Mentorship Tables" },
-      { time: "18:45", title: "Networking Dinner & Informal Partnership Discussions" },
-    ],
-  },
-  {
-    day: "Day 02",
+    day: "Main Summit",
     date: "Sunday, 13 December 2026",
     title: "Business Advisor Business Summit",
     badge: "Intensive Practical Workshop",
@@ -198,8 +181,8 @@ const faqs = [
     a: "Yes. The event takes place at Yeungjin University, Bokhyeon Campus in Daegu. Travel to Dongdaegu by train or intercity bus, then continue to the campus by taxi or local bus. See our City Travel Guide for the campus address and check current services before travelling.",
   },
   {
-    q: "Can I participate in only one day?",
-    a: "Check Booking Ministry for the available ticket options for each day.",
+    q: "When does the summit take place?",
+    a: "The Business Summit takes place on 13 December 2026 at Yeungjin University in Daegu. Check Booking Ministry for ticket availability.",
   },
   {
     q: "Where can I book tickets or get help?",
@@ -493,7 +476,7 @@ export default function Home() {
         </div>
 
         <div className="programme-showcase">
-          {programmeData.slice(1).map((prog) => (
+          {programmeData.map((prog) => (
             <div className="programme-card-shell" data-reveal key={prog.day}>
               <div className="programme-photo-card" onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <img src={sitePath("/images/summit-speakers-programme.webp")} alt={"Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={800} height={437} loading="lazy" />
@@ -502,7 +485,7 @@ export default function Home() {
                   <h3>Business Advisor<br />Business Summit</h3>
                   <p>Learn. Plan. Build.</p>
                   <button className="programme-card-link" aria-label={`Explore ${prog.day}`} onClick={() => {
-                    setActiveDay(1);
+                    setActiveDay(0);
                     if (programmeDetailsRef.current) programmeDetailsRef.current.open = true;
                     requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollTo("programme-details"); });
                   }}><ArrowRight size={26} /></button>
@@ -515,7 +498,7 @@ export default function Home() {
 
         {/* Day Selector Tabs */}
         <details className="programme-details" id="programme-details" ref={programmeDetailsRef} onToggle={() => ScrollTrigger.refresh()}>
-        <summary>Explore the day-by-day programme <ChevronDown size={18} /></summary>
+        <summary>Explore the 13 December programme <ChevronDown size={18} /></summary>
         <div className="programme-tabs-nav" role="tablist" aria-label="Programme day">
           {programmeData.map((prog, idx) => (
             <button
@@ -543,7 +526,7 @@ export default function Home() {
 
         {/* Active Tab Schedule Card */}
         <div
-          className={`programme-tab-content ${activeDay === 1 ? "dark-card" : ""}`}
+          className={`programme-tab-content ${activeDay === 0 ? "dark-card" : ""}`}
           id="programme-panel"
           role="tabpanel"
           aria-labelledby={`programme-day-${activeDay}`}
@@ -554,7 +537,7 @@ export default function Home() {
                 {programmeData[activeDay].day} · {programmeData[activeDay].date}
               </span>
               <h3>{programmeData[activeDay].title}</h3>
-              <p className={activeDay === 1 ? "text-neutral-300" : "text-neutral-600"}>
+              <p className={activeDay === 0 ? "text-neutral-300" : "text-neutral-600"}>
                 {programmeData[activeDay].description}
               </p>
             </div>

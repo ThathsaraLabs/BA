@@ -11,7 +11,7 @@ const groups = [
     { name: "Shane Way Solutions", role: "Official Insurance Partner", image: "shane", url: "https://www.facebook.com/share/1BhsHw2jzS/" },
   ] },
   { title: "Supporting sponsor", items: [
-    { name: "Helabojun Restaurant", role: "Business Networking Meeting Venue Partner", image: "hela", url: "" },
+    { name: "Helabojun Restaurant", role: "Venue Partner", image: "hela", url: "" },
   ] },
 ];
 

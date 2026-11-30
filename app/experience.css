@@ -820,3 +820,6 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 @media (prefers-reduced-motion: reduce) {
   .experience .programme-photo-card { transition: none; }
 }
+
+.experience .programme-date { font-size: clamp(20px, 3vw, 32px); font-weight: 650; color: #f3cf98; }
+.experience .programme-tabs-nav { display: none; }
