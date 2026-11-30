@@ -394,10 +394,10 @@ export default function Home() {
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           <a className="nav-travel" href="#top" onClick={() => setMenuOpen(false)}>Home</a>
           <button onClick={() => scrollTo("story")}>The Event</button>
+          <a className="nav-travel" href="#travel" onClick={() => setMenuOpen(false)}>Travel</a>
           <button onClick={() => scrollTo("programme")}>Programme</button>
           <button onClick={() => scrollTo("speakers")}>Speakers</button>
           <button onClick={() => scrollTo("partners")}>Organizer</button>
-          <a className="nav-travel" href="#travel" onClick={() => setMenuOpen(false)}>Travel</a>
           <a className="nav-travel" href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
           <a className="nav-cta" href={TICKET_URL}>
             Tickets <ArrowRight size={16} />
