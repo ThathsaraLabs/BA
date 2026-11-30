@@ -481,6 +481,8 @@ export default function Home() {
         <InteractiveGlobe />
       </section>
 
+      <RoutePlanner />
+
       {/* Programme Section with Tabs */}
       <section className="programme section" id="programme">
         <div className="programme-intro" data-reveal>
@@ -824,7 +826,7 @@ export default function Home() {
         </div>
       </section>
 
-      <RoutePlanner />
+
       <Sponsors />
 
       {/* Footer */}
