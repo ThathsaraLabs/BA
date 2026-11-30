@@ -471,7 +471,7 @@ export default function Home() {
         <div className="programme-intro" data-reveal>
           <div className="section-label">The Programme</div>
           <h2>
-            Your next chapter<br />starts here.
+            Your next chapter<br /><span className="programme-title-accent">starts here.</span>
           </h2>
         </div>
 

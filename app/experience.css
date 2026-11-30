@@ -823,3 +823,8 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 
 .experience .programme-date { font-size: clamp(20px, 3vw, 32px); font-weight: 650; color: #f3cf98; }
 .experience .programme-tabs-nav { display: none; }
+
+.experience .programme-intro h2 { color: #fff8ee; }
+.experience .programme-intro h2 .programme-title-accent { color: #e62842; }
+html[data-theme="light"] .experience .programme-intro h2 { color: #182436; }
+html[data-theme="light"] .experience .programme-intro h2 .programme-title-accent { color: #c50c2d; }
