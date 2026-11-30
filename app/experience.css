@@ -807,3 +807,16 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 
 .experience .developer-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .experience .developer-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.experience .programme-showcase {
+  grid-template-columns: minmax(0, 800px);
+  justify-content: center;
+  perspective: none;
+}
+.experience .programme-showcase::before { display: none; }
+.experience .programme-card-shell { rotate: none; }
+.experience .programme-photo-card { transition: box-shadow .35s ease; }
+.experience .programme-photo-card:hover { box-shadow: 0 18px 48px #0004; }
+@media (prefers-reduced-motion: reduce) {
+  .experience .programme-photo-card { transition: none; }
+}

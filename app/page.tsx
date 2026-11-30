@@ -488,21 +488,21 @@ export default function Home() {
         <div className="programme-intro" data-reveal>
           <div className="section-label">The Programme</div>
           <h2>
-            Two days.<br />New possibilities.
+            Your next chapter<br />starts here.
           </h2>
         </div>
 
         <div className="programme-showcase">
-          {programmeData.map((prog, idx) => (
+          {programmeData.slice(1).map((prog) => (
             <div className="programme-card-shell" data-reveal key={prog.day}>
               <div className="programme-photo-card" onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
-                <img src={sitePath(idx === 0 ? "/images/networking-meeting-programme.webp" : "/images/summit-speakers-programme.webp")} alt={idx === 0 ? "Business Networking Meeting programme photo" : "Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={idx === 0 ? 1560 : 800} height={idx === 0 ? 1040 : 437} loading="lazy" />
+                <img src={sitePath("/images/summit-speakers-programme.webp")} alt={"Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={800} height={437} loading="lazy" />
                 <div className="programme-card-copy">
-                  <span className="programme-date">{idx === 0 ? "12" : "13"} December <i /></span>
-                  <h3>{idx === 0 ? <>Business Networking<br />Meeting</> : <>Business Advisor<br />Business Summit</>}</h3>
-                  <p>{idx === 0 ? "Connect. Share. Collaborate." : "Learn. Plan. Build."}</p>
+                  <span className="programme-date">13 December <i /></span>
+                  <h3>Business Advisor<br />Business Summit</h3>
+                  <p>Learn. Plan. Build.</p>
                   <button className="programme-card-link" aria-label={`Explore ${prog.day}`} onClick={() => {
-                    setActiveDay(idx);
+                    setActiveDay(1);
                     if (programmeDetailsRef.current) programmeDetailsRef.current.open = true;
                     requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollTo("programme-details"); });
                   }}><ArrowRight size={26} /></button>
