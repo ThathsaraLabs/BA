@@ -804,3 +804,6 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 @media (prefers-reduced-motion: no-preference) {
   .experience .hero-country-title { animation: summit-enter .8s ease-out both; }
 }
+
+.experience .developer-credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.experience .developer-credit a { display: inline-flex; align-items: center; min-height: 44px; }

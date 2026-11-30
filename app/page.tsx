@@ -854,10 +854,13 @@ export default function Home() {
           </div>
         </div>
         <div className="summit-footer-bottom">
-          <small>© 2026 Business Advisor. All rights reserved.</small>
-          <a className="developer-credit" href="https://vector-labs-ai.vercel.app/" target="_blank" rel="noopener noreferrer">
-            Powered by <strong>Vector Labs AI</strong>
-          </a>
+          <small>© 2026 Booking Ministry. All rights reserved.</small>
+          <div className="developer-credit">
+            <span>Powered by</span>
+            <a href="https://vector-labs-ai.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Vector Labs AI</strong></a>
+            <span>&amp;</span>
+            <a href="https://messiora.com/" target="_blank" rel="noopener noreferrer"><strong>Messiora</strong></a>
+          </div>
           <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
         </div>
       </footer>
