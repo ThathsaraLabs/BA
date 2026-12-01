@@ -1,4 +1,6 @@
 "use client";
+import LanguageToggle, { t, useLanguage } from "./language";
+
 
 import { sitePath } from "./site-path";
 import RoutePlanner from "./travel/route-planner";
@@ -40,6 +42,7 @@ const enterpriseSteps = [
 ];
 
 function EnterpriseJourney() {
+  useLanguage();
   const journey = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -57,14 +60,14 @@ function EnterpriseJourney() {
   }, []);
 
   return (
-    <ol ref={journey} className="enterprise-journey" aria-label="From working in Korea to building a business in Sri Lanka">
+    <ol ref={journey} className="enterprise-journey" aria-label={t("From working in Korea to building a business in Sri Lanka")}>
       {enterpriseSteps.map(({ title, detail, image, Icon }) => (
         <li key={title}>
-          <img className="enterprise-photo" src={sitePath("/images/" + image)} alt="" loading="lazy" />
+          <img className="enterprise-photo" src={sitePath("/images/" + image)} alt={t("")} loading="lazy" />
           <div className="enterprise-caption">
             <span className="enterprise-icon"><Icon size={21} aria-hidden="true" /></span>
-            <strong>{title}</strong>
-            <small>{detail}</small>
+            <strong>{t(title)}</strong>
+            <small>{t(detail)}</small>
           </div>
         </li>
       ))}
@@ -191,6 +194,7 @@ const faqs = [
 ];
 
 export default function Home() {
+  useLanguage();
   const mainRef = useRef<HTMLElement>(null);
   const programmeDetailsRef = useRef<HTMLDetailsElement>(null);
   const speakerDialogRef = useRef<HTMLDivElement>(null);
@@ -362,40 +366,41 @@ export default function Home() {
       </div>
 
       {/* Navigation */}
-      <nav className="nav-shell" aria-label="Primary navigation">
+      <nav className="nav-shell" aria-label={t("Primary navigation")}>
         <div className="header-branding">
-          <button className="brand summit-nav-brand" onClick={() => scrollTo("top")} aria-label="Business Summit – South Korea, back to top">
-            <img src={sitePath("/images/business-advisor-logo.jpeg")} alt="Business Advisor" width={432} height={442} />
-            <span className="header-event-name">Business Summit<span className="header-country">South Korea</span></span>
+          <button className="brand summit-nav-brand" onClick={() => scrollTo("top")} aria-label={t("Business Summit – South Korea, back to top")}>
+            <img src={sitePath("/images/business-advisor-logo.jpeg")} alt={t("Business Advisor")} width={432} height={442} />
+            <span className="header-event-name">{t("Business Summit")}<span className="header-country">{t("South Korea")}</span></span>
           </button>
-          <a className="header-presenter" href={BOOKING_URL} aria-label="By Booking Ministry">
-            <span>by</span>
-            <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry" width={700} height={340} />
+          <a className="header-presenter" href={BOOKING_URL} aria-label={t("By Booking Ministry")}>
+            <span>{t("by")}</span>
+            <img src={sitePath("/images/booking-ministry-logo.webp")} alt={t("Booking Ministry")} width={700} height={340} />
           </a>
         </div>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a className="nav-travel" href="#top" onClick={() => setMenuOpen(false)}>Home</a>
-          <button onClick={() => scrollTo("story")}>The Event</button>
-          <a className="nav-travel" href="#travel" onClick={() => setMenuOpen(false)}>Travel</a>
-          <button onClick={() => scrollTo("programme")}>Programme</button>
-          <button onClick={() => scrollTo("speakers")}>Speakers</button>
-          <button onClick={() => scrollTo("partners")}>Organizer</button>
-          <a className="nav-travel" href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
+          <a className="nav-travel" href="#top" onClick={() => setMenuOpen(false)}>{t("Home")}</a>
+          <button onClick={() => scrollTo("story")}>{t("The Event")}</button>
+          <a className="nav-travel" href="#travel" onClick={() => setMenuOpen(false)}>{t("Travel")}</a>
+          <button onClick={() => scrollTo("programme")}>{t("Programme")}</button>
+          <button onClick={() => scrollTo("speakers")}>{t("Speakers")}</button>
+          <button onClick={() => scrollTo("partners")}>{t("Organizer")}</button>
+          <a className="nav-travel" href="#sponsors" onClick={() => setMenuOpen(false)}>{t("Sponsors")}</a>
           <a className="nav-cta" href={TICKET_URL}>
-            Tickets <ArrowRight size={16} />
+            {t("Tickets ")}<ArrowRight size={16} />
           </a>
         </div>
 
         <div className="nav-utilities">
-        <button type="button" className="theme-toggle" onClick={toggleTheme}><span className="theme-to-light">☀ Light</span><span className="theme-to-dark">☾ Dark</span></button>
+        <LanguageToggle />
+        <button type="button" className="theme-toggle" onClick={toggleTheme}><span className="theme-to-light">{t("☀ Light")}</span><span className="theme-to-dark">{t("☾ Dark")}</span></button>
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation menu"
+          aria-label={t("Toggle navigation menu")}
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          {t(menuOpen ? <X size={24} /> : <Menu size={24} />)}
         </button>
         </div>
       </nav>
@@ -406,59 +411,57 @@ export default function Home() {
         <div className="hero-shade" />
 
         <div className="hero-copy">
-          <p className="hero-kicker">Daegu, South Korea</p>
+          <p className="hero-kicker">{t("Daegu, South Korea")}</p>
           <div className="summit-wordmark">
-            <img src={sitePath("/summit-favicon.png")} alt="Business Summit – South Korea" width={3508} height={2481} fetchPriority="high" />
+            <img src={sitePath("/summit-favicon.png")} alt={t("Business Summit – South Korea")} width={3508} height={2481} fetchPriority="high" />
           </div>
 
           <h1 id="summit-title" className="hero-country-title">
-            <span className="sr-only">Business Summit </span>
-            <img src={sitePath("/images/flag-kr.png")} alt="" width={160} height={107} />
-            <span>South Korea</span>
+            <span className="sr-only">{t("Business Summit ")}</span>
+            <img src={sitePath("/images/flag-kr.png")} alt={t("")} width={160} height={107} />
+            <span>{t("South Korea")}</span>
           </h1>
           <a className="hero-organizer-stack" href="#partners">
-            <span>Organised by</span>
-            <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry" width={700} height={340} />
+            <span>{t("Organised by")}</span>
+            <img src={sitePath("/images/booking-ministry-logo.webp")} alt={t("Booking Ministry")} width={700} height={340} />
           </a>
 
           <div className="hero-meta">
             <p>
-              <CalendarDays size={18} className="text-red-500" /> 13 December 2026
-            </p>
+              <CalendarDays size={18} className="text-red-500" /> {t("13 December 2026 ")}</p>
             <p>
-              <MapPin size={18} className="text-red-500" /> {EVENT_VENUE}
+              <MapPin size={18} className="text-red-500" /> {t(EVENT_VENUE)}
             </p>
           </div>
 
           <div className="hero-actions">
             <button className="primary-btn" onClick={() => scrollTo("programme")}>
-              Explore the programme <ArrowRight size={18} />
+              {t("Explore the programme ")}<ArrowRight size={18} />
             </button>
-            <a className="text-btn hero-facebook" href={BUSINESS_ADVISOR_FACEBOOK} target="_blank" rel="noreferrer">Business Advisor on Facebook <ArrowRight size={17} /></a>
+            <a className="text-btn hero-facebook" href={BUSINESS_ADVISOR_FACEBOOK} target="_blank" rel="noreferrer">{t("Business Advisor on Facebook ")}<ArrowRight size={17} /></a>
           </div>
         </div>
 
-        <div className="hero-manifesto" aria-label="Connect. Build. Grow.">
-          <span>Connect</span><i /><span>Build</span><i /><span>Grow</span>
+        <div className="hero-manifesto" aria-label={t("Connect. Build. Grow.")}>
+          <span>{t("Connect")}</span><i /><span>{t("Build")}</span><i /><span>{t("Grow")}</span>
         </div>
       </section>
 
       {/* Feature 4: The Connection Section with Interactive 3D Dark Globe */}
       <section className="connection section" id="story">
         <div className="connection-head" data-reveal>
-          <div className="section-label">The Connection</div>
+          <div className="section-label">{t("The Connection")}</div>
           <h2>
-            Local roots.<br />Global <em>ambition.</em>
+            {t("Local roots.")}<br />{t("Global ")}<em>{t("ambition.")}</em>
           </h2>
           <p>
-            From Sri Lanka to Daegu. A shared ambition to turn experience into enterprise, and connections into new possibilities.
-          </p>
+            {t("From Sri Lanka to Daegu. A shared ambition to turn experience into enterprise, and connections into new possibilities. ")}</p>
           <ul className="connection-values">
-            <li><Handshake aria-hidden="true" /><span>Build connections</span></li>
-            <li><Building2 aria-hidden="true" /><span>Explore opportunities</span></li>
-            <li><Sprout aria-hidden="true" /><span>Grow your business</span></li>
+            <li><Handshake aria-hidden="true" /><span>{t("Build connections")}</span></li>
+            <li><Building2 aria-hidden="true" /><span>{t("Explore opportunities")}</span></li>
+            <li><Sprout aria-hidden="true" /><span>{t("Grow your business")}</span></li>
           </ul>
-          <button className="text-btn" onClick={() => scrollTo("programme")}>Explore the programme <ArrowRight size={20} /></button>
+          <button className="text-btn" onClick={() => scrollTo("programme")}>{t("Explore the programme ")}<ArrowRight size={20} /></button>
         </div>
 
         <InteractiveGlobe />
@@ -469,9 +472,9 @@ export default function Home() {
       {/* Programme Section with Tabs */}
       <section className="programme section" id="programme">
         <div className="programme-intro" data-reveal>
-          <div className="section-label">The Programme</div>
+          <div className="section-label">{t("The Programme")}</div>
           <h2>
-            Your next chapter<br /><span className="programme-title-accent">starts here.</span>
+            {t("Your next chapter")}<br /><span className="programme-title-accent">{t("starts here.")}</span>
           </h2>
         </div>
 
@@ -481,10 +484,10 @@ export default function Home() {
               <div className="programme-photo-card" onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
                 <img src={sitePath("/images/summit-speakers-programme.webp")} alt={"Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={800} height={437} loading="lazy" />
                 <div className="programme-card-copy">
-                  <span className="programme-date">13 December <i /></span>
-                  <h3>Business Advisor<br />Business Summit</h3>
-                  <p>Learn. Plan. Build.</p>
-                  <button className="programme-card-link" aria-label={`Explore ${prog.day}`} onClick={() => {
+                  <span className="programme-date">{t("13 December ")}<i /></span>
+                  <h3>{t("Business Advisor")}<br />{t("Business Summit")}</h3>
+                  <p>{t("Learn. Plan. Build.")}</p>
+                  <button className="programme-card-link" aria-label={t(`Explore ${prog.day}`)} onClick={() => {
                     setActiveDay(0);
                     if (programmeDetailsRef.current) programmeDetailsRef.current.open = true;
                     requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollTo("programme-details"); });
@@ -494,12 +497,12 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="programme-bottom" data-reveal><span>Business Summit – South Korea</span><i /><a className="primary-btn" href={TICKET_URL}>Check Tickets <ArrowRight size={18} /></a></div>
+        <div className="programme-bottom" data-reveal><span>{t("Business Summit – South Korea")}</span><i /><a className="primary-btn" href={TICKET_URL}>{t("Check Tickets ")}<ArrowRight size={18} /></a></div>
 
         {/* Day Selector Tabs */}
         <details className="programme-details" id="programme-details" ref={programmeDetailsRef} onToggle={() => ScrollTrigger.refresh()}>
-        <summary>Explore the 13 December programme <ChevronDown size={18} /></summary>
-        <div className="programme-tabs-nav" role="tablist" aria-label="Programme day">
+        <summary>{t("Explore the 13 December programme ")}<ChevronDown size={18} /></summary>
+        <div className="programme-tabs-nav" role="tablist" aria-label={t("Programme day")}>
           {programmeData.map((prog, idx) => (
             <button
               key={prog.day}
@@ -518,8 +521,8 @@ export default function Home() {
                 document.getElementById(`programme-day-${next}`)?.focus();
               }}
             >
-              <span className="tab-day-badge">{prog.day}</span>
-              <span>{prog.title}</span>
+              <span className="tab-day-badge">{t(prog.day)}</span>
+              <span>{t(prog.title)}</span>
             </button>
           ))}
         </div>
@@ -534,25 +537,25 @@ export default function Home() {
           <div className="programme-header-row">
             <div className="programme-header-left">
               <span className="eyebrow">
-                {programmeData[activeDay].day} · {programmeData[activeDay].date}
+                {t(programmeData[activeDay].day)} · {t(programmeData[activeDay].date)}
               </span>
-              <h3>{programmeData[activeDay].title}</h3>
+              <h3>{t(programmeData[activeDay].title)}</h3>
               <p className={activeDay === 0 ? "text-neutral-300" : "text-neutral-600"}>
-                {programmeData[activeDay].description}
+                {t(programmeData[activeDay].description)}
               </p>
             </div>
             <div className="programme-meta-badges">
               <span>
-                <Clock size={16} /> {programmeData[activeDay].time}
+                <Clock size={16} /> {t(programmeData[activeDay].time)}
               </span>
               <span>
-                <MapPin size={16} /> {programmeData[activeDay].venue}
+                <MapPin size={16} /> {t(programmeData[activeDay].venue)}
               </span>
               <a
                 className="primary-btn !min-h-[44px] !py-2 !px-5 text-sm"
                 href={TICKET_URL}
               >
-                Check Ticket Availability <ArrowRight size={16} />
+                {t("Check Ticket Availability ")}<ArrowRight size={16} />
               </a>
             </div>
           </div>
@@ -561,9 +564,9 @@ export default function Home() {
             {programmeData[activeDay].schedule.map((item, idx) => (
               <div className="schedule-row" key={idx}>
                 <div className="schedule-time">
-                  <Clock size={15} /> {item.time}
+                  <Clock size={15} /> {t(item.time)}
                 </div>
-                <div className="schedule-title">{item.title}</div>
+                <div className="schedule-title">{t(item.title)}</div>
               </div>
             ))}
           </div>
@@ -575,16 +578,14 @@ export default function Home() {
       <section className="speakers section" id="speakers">
         <div className="speakers-head" data-reveal>
           <div>
-            <div className="section-label">The Expert Panel</div>
+            <div className="section-label">{t("The Expert Panel")}</div>
             <h2>
-              Four voices.
-              <br />
-              <em>One practical toolkit.</em>
+              {t("Four voices. ")}<br />
+              <em>{t("One practical toolkit.")}</em>
             </h2>
           </div>
           <p>
-            Meet the leaders and specialists joining us in Daegu to guide your journey from salary earner to empowered investor and business owner.
-          </p>
+            {t("Meet the leaders and specialists joining us in Daegu to guide your journey from salary earner to empowered investor and business owner. ")}</p>
         </div>
 
         <div className="speakers-grid" ref={speakerRailRef} onScroll={(event) => {
@@ -601,18 +602,18 @@ export default function Home() {
               onClick={() => setSelectedSpeaker(speaker)}
               role="button"
               tabIndex={0}
-              aria-label={`Meet ${speaker.name}`}
+              aria-label={t(`Meet ${speaker.name}`)}
               onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSpeaker(speaker); } }}
             >
               <div className="speaker-mark">
                 <img className="speaker-avatar-img" src={sitePath(speaker.image)} alt={speaker.name} loading="lazy" />
               </div>
               <div className="speaker-info">
-                <p>{speaker.role}</p>
-                <h3>{speaker.name}</h3>
-                <span>{speaker.topic}</span>
+                <p>{t(speaker.role)}</p>
+                <h3>{t(speaker.name)}</h3>
+                <span>{t(speaker.topic)}</span>
                 <div className="speaker-explore-btn">
-                  <span>View Insights</span>
+                  <span>{t("View Insights")}</span>
                   <ArrowRight size={14} />
                 </div>
               </div>
@@ -620,12 +621,12 @@ export default function Home() {
           ))}
         </div>
         <div className="speaker-rail-controls">
-          <span>Meet the advisors <b aria-live="polite">{String(speakerSlide + 1).padStart(2, "0")} / 04</b></span>
-          <button aria-label="Previous speaker" disabled={speakerSlide === 0} onClick={() => {
+          <span>{t("Meet the advisors ")}<b aria-live="polite">{String(speakerSlide + 1).padStart(2, "0")} / 04</b></span>
+          <button aria-label={t("Previous speaker")} disabled={speakerSlide === 0} onClick={() => {
             const rail = speakerRailRef.current;
             rail?.scrollBy({ left: -((rail.firstElementChild as HTMLElement)?.offsetWidth + 16), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           }}><ArrowLeft size={18} /></button>
-          <button aria-label="Next speaker" disabled={speakerSlide === speakers.length - 1} onClick={() => {
+          <button aria-label={t("Next speaker")} disabled={speakerSlide === speakers.length - 1} onClick={() => {
             const rail = speakerRailRef.current;
             rail?.scrollBy({ left: (rail.firstElementChild as HTMLElement)?.offsetWidth + 16, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           }}><ArrowRight size={18} /></button>
@@ -635,18 +636,18 @@ export default function Home() {
       {/* Outcomes Section */}
       <section className="partnership section" id="partners">
         <div className="partnership-copy" data-reveal>
-          <div className="section-label">Summit Organizer</div>
-          <h2>Booking Ministry</h2>
-          <p>Booking Ministry organizes the Business Advisor Business Summit in Daegu, featuring the Business Advisor team from Sri Lanka.</p>
+          <div className="section-label">{t("Summit Organizer")}</div>
+          <h2>{t("Booking Ministry")}</h2>
+          <p>{t("Booking Ministry organizes the Business Advisor Business Summit in Daegu, featuring the Business Advisor team from Sri Lanka.")}</p>
           <div className="partnership-actions">
-            <a className="primary-btn" href={TICKET_URL}>Check Tickets <ArrowRight size={17} /></a>
-            <a className="text-btn" href={BOOKING_SUPPORT_URL}>Booking Support</a>
-            <a className="text-btn" href={BUSINESS_ADVISOR_FACEBOOK} target="_blank" rel="noreferrer">Business Advisor on Facebook <ArrowRight size={16} /></a>
+            <a className="primary-btn" href={TICKET_URL}>{t("Check Tickets ")}<ArrowRight size={17} /></a>
+            <a className="text-btn" href={BOOKING_SUPPORT_URL}>{t("Booking Support")}</a>
+            <a className="text-btn" href={BUSINESS_ADVISOR_FACEBOOK} target="_blank" rel="noreferrer">{t("Business Advisor on Facebook ")}<ArrowRight size={16} /></a>
           </div>
         </div>
         <figure className="partnership-frame" data-reveal>
           <div className="partnership-photo organizer-logo">
-            <img src={sitePath("/images/booking-ministry-logo.webp")} alt="Booking Ministry logo" width={700} height={340} loading="lazy" />
+            <img src={sitePath("/images/booking-ministry-logo.webp")} alt={t("Booking Ministry logo")} width={700} height={340} loading="lazy" />
           </div>
         </figure>
       </section>
@@ -655,26 +656,21 @@ export default function Home() {
       <section className="why section">
         <div className="why-image" data-reveal />
         <div className="why-copy" data-reveal>
-          <div className="section-label">Why It Matters</div>
+          <div className="section-label">{t("Why It Matters")}</div>
           <h2>
-            Turn today’s income into <em>tomorrow’s freedom.</em>
+            {t("Turn today’s income into ")}<em>{t("tomorrow’s freedom.")}</em>
           </h2>
           <p>
-            Sri Lankans across South Korea make immense personal sacrifices in factories, sites, and offices. The summit provides the exact strategic roadmap needed to safeguard and multiply your earnings into self-sustaining ventures.
-          </p>
+            {t("Sri Lankans across South Korea make immense personal sacrifices in factories, sites, and offices. The summit provides the exact strategic roadmap needed to safeguard and multiply your earnings into self-sustaining ventures. ")}</p>
           <ul>
             <li>
-              <span>01</span> Structure overseas remittances with disciplined asset allocation
-            </li>
+              <span>01</span> {t("Structure overseas remittances with disciplined asset allocation ")}</li>
             <li>
-              <span>02</span> Evaluate high-yield investments while protecting capital against scams
-            </li>
+              <span>02</span> {t("Evaluate high-yield investments while protecting capital against scams ")}</li>
             <li>
-              <span>03</span> Turn international working insights into viable businesses in Sri Lanka
-            </li>
+              <span>03</span> {t("Turn international working insights into viable businesses in Sri Lanka ")}</li>
             <li>
-              <span>04</span> Forge genuine business networks with fellow Sri Lankans across Korea
-            </li>
+              <span>04</span> {t("Forge genuine business networks with fellow Sri Lankans across Korea ")}</li>
           </ul>
         </div>
       </section>
@@ -682,11 +678,11 @@ export default function Home() {
 
       <section className="outcomes section enterprise-outcomes">
         <div className="outcomes-copy enterprise-intro">
-          <div className="section-label">What You Take Home</div>
+          <div className="section-label">{t("What You Take Home")}</div>
           <h2>
-            <span className="enterprise-title-line">From earning in Korea to</span>{" "}<em className="enterprise-title-line">building a business in Sri Lanka.</em>
+            <span className="enterprise-title-line">{t("From earning in Korea to")}</span>{t(" ")}<em className="enterprise-title-line">{t("building a business in Sri Lanka.")}</em>
           </h2>
-          <p>At the summit, learn how to set a savings target, evaluate a business idea, and plan your first steps before you return.</p>
+          <p>{t("At the summit, learn how to set a savings target, evaluate a business idea, and plan your first steps before you return.")}</p>
         </div>
         <EnterpriseJourney />
         <div className="outcomes-copy enterprise-takeaways">
@@ -694,7 +690,7 @@ export default function Home() {
             {outcomes.map((item, i) => (
               <li key={item}>
                 <span>0{i + 1}</span>
-                {item}
+                {t(item)}
               </li>
             ))}
           </ol>
@@ -704,8 +700,7 @@ export default function Home() {
       {/* Live Animated Stats Counter Section */}
       <section className="proof section">
         <div className="section-label" data-reveal>
-          Built on proven reach & community trust
-        </div>
+          {t("Built on proven reach & community trust ")}</div>
         <div className="stats" data-reveal>
           <div>
             <b>
@@ -713,48 +708,44 @@ export default function Home() {
                 2018
               </span>
             </b>
-            <span>Established Year</span>
+            <span>{t("Established Year")}</span>
           </div>
           <div>
             <b>
               <span className="stat-num" data-target="500">
                 500
-              </span>K+
-            </b>
-            <span>YouTube Community</span>
+              </span>{t("K+ ")}</b>
+            <span>{t("YouTube Community")}</span>
           </div>
           <div>
             <b>
               <span className="stat-num" data-target="500">
                 500
-              </span>K+
-            </b>
-            <span>Facebook Community</span>
+              </span>{t("K+ ")}</b>
+            <span>{t("Facebook Community")}</span>
           </div>
           <div>
             <b>
               <span className="stat-num" data-target="12">
                 12
-              </span>M+
-            </b>
-            <span>Monthly Social Reach</span>
+              </span>{t("M+ ")}</b>
+            <span>{t("Monthly Social Reach")}</span>
           </div>
         </div>
         <p data-reveal>
-          From Kandy, Galle, Kurunegala, and Colombo — now the journey continues in <strong>Daegu.</strong>
+          {t("From Kandy, Galle, Kurunegala, and Colombo — now the journey continues in ")}<strong>{t("Daegu.")}</strong>
         </p>
       </section>
 
       {/* Interactive FAQ Section */}
       <section className="faq section" id="faq">
         <div className="faq-intro" data-reveal>
-          <div className="section-label">Common Inquiries</div>
+          <div className="section-label">{t("Common Inquiries")}</div>
           <h2>
-            Frequently Asked <em>Questions.</em>
+            {t("Frequently Asked ")}<em>{t("Questions.")}</em>
           </h2>
           <p>
-            Everything you need to know about attendance, language, transport, and participation for the Daegu 2026 conference.
-          </p>
+            {t("Everything you need to know about attendance, language, transport, and participation for the Daegu 2026 conference. ")}</p>
         </div>
 
         <div className="faq-list" data-reveal>
@@ -767,12 +758,12 @@ export default function Home() {
                   onClick={() => setOpenFaq(isOpen ? null : index)}
                   aria-expanded={isOpen}
                 >
-                  <span>{faq.q}</span>
+                  <span>{t(faq.q)}</span>
                   <div className="faq-icon">
                     <ChevronDown size={18} />
                   </div>
                 </button>
-                {isOpen && <div className="faq-answer">{faq.a}</div>}
+                {isOpen && <div className="faq-answer">{t(faq.a)}</div>}
               </div>
             );
           })}
@@ -783,28 +774,25 @@ export default function Home() {
       <section className="closing" id="contact">
         <div className="closing-bg" />
         <div className="closing-inner" data-reveal>
-          <p className="section-label">Yeungjin University · Daegu · December 2026</p>
+          <p className="section-label">{t("Yeungjin University · Daegu · December 2026")}</p>
           <h2>
-            Build what comes
-            <br />
-            <em>after the income.</em>
+            {t("Build what comes ")}<br />
+            <em>{t("after the income.")}</em>
           </h2>
           <p>
-            Secure your presence, gain actionable strategies from proven advisors, and connect with Sri Lankans taking bold steps toward independent futures.
-          </p>
+            {t("Secure your presence, gain actionable strategies from proven advisors, and connect with Sri Lankans taking bold steps toward independent futures. ")}</p>
 
           <div className="closing-cta-row">
             <a className="primary-btn large" href={TICKET_URL}>
-              Check Tickets <ArrowRight size={18} />
+              {t("Check Tickets ")}<ArrowRight size={18} />
             </a>
             <a className="secondary-btn" href={BOOKING_SUPPORT_URL}>
               <MessageCircle size={20} />
-              Booking Support
-            </a>
+              {t("Booking Support ")}</a>
           </div>
 
           <div className="contact-line">
-            <a href={BOOKING_SUPPORT_URL}>Booking and inquiries via Booking Ministry <ArrowRight size={14} /></a>
+            <a href={BOOKING_SUPPORT_URL}>{t("Booking and inquiries via Booking Ministry ")}<ArrowRight size={14} /></a>
           </div>
         </div>
       </section>
@@ -816,65 +804,62 @@ export default function Home() {
       <footer id="site-footer" className="summit-footer">
         <div className="summit-footer-grid">
           <div className="summit-footer-brand">
-            <a href="#top" className="summit-footer-logo" aria-label="Business Summit home">
-              <img src={sitePath("/images/summit-footer-logo.png")} alt="" loading="lazy" />
+            <a href="#top" className="summit-footer-logo" aria-label={t("Business Summit home")}>
+              <img src={sitePath("/images/summit-footer-logo.png")} alt={t("")} loading="lazy" />
             </a>
-            <p>13 December 2026<br />Yeungjin University · Daegu, South Korea</p>
+            <p>{t("13 December 2026")}<br />{t("Yeungjin University · Daegu, South Korea")}</p>
           </div>
-          <nav className="summit-footer-group" aria-label="Explore the summit">
-            <h2>Explore the summit</h2>
-            <a href="#programme">Programme</a>
-            <a href="#speakers">Speakers</a>
-            <a href="#sponsors">Sponsors</a>
-            <a href="#travel">Travel Guide</a>
+          <nav className="summit-footer-group" aria-label={t("Explore the summit")}>
+            <h2>{t("Explore the summit")}</h2>
+            <a href="#programme">{t("Programme")}</a>
+            <a href="#speakers">{t("Speakers")}</a>
+            <a href="#sponsors">{t("Sponsors")}</a>
+            <a href="#travel">{t("Travel Guide")}</a>
           </nav>
           <div className="summit-footer-group">
             <a className="summit-footer-organizer" href={BOOKING_URL}>
-              <img src={sitePath("/images/booking-ministry-logo.webp")} alt="" width={700} height={340} loading="lazy" />
-              <span><small>Organised by</small><strong>Booking Ministry</strong></span>
+              <img src={sitePath("/images/booking-ministry-logo.webp")} alt={t("")} width={700} height={340} loading="lazy" />
+              <span><small>{t("Organised by")}</small><strong>{t("Booking Ministry")}</strong></span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href={BOOKING_SUPPORT_URL}>Booking support</a>
-            <a href={BUSINESS_ADVISOR_FACEBOOK}>Business Advisor on Facebook</a>
+            <a href={BOOKING_SUPPORT_URL}>{t("Booking support")}</a>
+            <a href={BUSINESS_ADVISOR_FACEBOOK}>{t("Business Advisor on Facebook")}</a>
           </div>
         </div>
         <div className="summit-footer-bottom">
-          <small>© 2026 Booking Ministry. All rights reserved.</small>
+          <small>{t("© 2026 Booking Ministry. All rights reserved.")}</small>
           <div className="developer-credit">
-            <span>Powered by</span>
-            <a href="https://vector-labs-ai.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>Vector Labs AI</strong></a>
-            <span>&amp;</span>
-            <a href="https://messiora.com/" target="_blank" rel="noopener noreferrer"><strong>Messiora</strong></a>
+            <span>{t("Powered by")}</span>
+            <a href="https://vector-labs-ai.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>{t("Vector Labs AI")}</strong></a>
+            <span>{t("&")}</span>
+            <a href="https://messiora.com/" target="_blank" rel="noopener noreferrer"><strong>{t("Messiora")}</strong></a>
           </div>
-          <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
+          <a href="#top">{t("Back to top ")}<ArrowUp size={15} aria-hidden="true" /></a>
         </div>
       </footer>
 
       {/* Floating Bottom Quick Action Pill Bar */}
       <aside
         className={`floating-bar ${showFloatingBar ? "visible" : ""}`}
-        aria-label="Quick actions"
+        aria-label={t("Quick actions")}
       >
         <button className="floating-pill-btn quick-programme" onClick={() => scrollTo("programme")}>
-          Programme
-        </button>
+          {t("Programme ")}</button>
         <a className="floating-pill-btn quick-travel" href="#travel" onClick={() => setMenuOpen(false)}>
-          Travel
-        </a>
+          {t("Travel ")}</a>
         <a
           className="floating-pill-btn quick-support"
           href={BOOKING_SUPPORT_URL}
-          title="Contact Booking Ministry"
+          title={t("Contact Booking Ministry")}
         >
-          <MessageCircle size={15} /> Support
-        </a>
+          <MessageCircle size={15} /> {t("Support ")}</a>
         <a className="floating-pill-btn floating-pill-cta" href={TICKET_URL}>
-          Tickets <ArrowRight size={14} />
+          {t("Tickets ")}<ArrowRight size={14} />
         </a>
         <button
           className="floating-pill-btn quick-top !px-3"
           onClick={() => scrollTo("top")}
-          title="Scroll to top"
+          title={t("Scroll to top")}
         >
           <ArrowUp size={16} />
         </button>
@@ -897,7 +882,7 @@ export default function Home() {
             <button
               className="modal-close-btn"
               onClick={() => setSelectedSpeaker(null)}
-              aria-label="Close dialog"
+              aria-label={t("Close dialog")}
             >
               <X size={20} />
             </button>
@@ -912,36 +897,32 @@ export default function Home() {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-widest text-red-500 font-bold">
-                  {selectedSpeaker.role}
+                  {t(selectedSpeaker.role)}
                 </p>
                 <h3 id="speaker-dialog-title" className="font-serif text-2xl md:text-3xl font-bold text-white mt-1">
-                  {selectedSpeaker.name}
+                  {t(selectedSpeaker.name)}
                 </h3>
               </div>
             </div>
 
             <div className="border-t border-neutral-700/60 pt-4 mb-5">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-2">
-                Session Focus
-              </h4>
+                {t("Session Focus ")}</h4>
               <p className="text-lg font-serif italic text-red-400">
-                &ldquo;{selectedSpeaker.topic}&rdquo;
-              </p>
+                {t("“")}{t(selectedSpeaker.topic)}{t("&rdquo; ")}</p>
             </div>
 
             <div className="mb-5">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-2">
-                About the Speaker
-              </h4>
+                {t("About the Speaker ")}</h4>
               <p className="text-neutral-300 text-sm leading-relaxed">
-                {selectedSpeaker.bio}
+                {t(selectedSpeaker.bio)}
               </p>
             </div>
 
             <div className="mb-6">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-3">
-                Key Insights You Will Learn
-              </h4>
+                {t("Key Insights You Will Learn ")}</h4>
               <ul className="space-y-2">
                 {selectedSpeaker.points.map((pt, i) => (
                   <li
@@ -949,7 +930,7 @@ export default function Home() {
                     className="flex items-start gap-3 text-sm text-neutral-300 bg-neutral-900/60 p-3 rounded border border-neutral-800"
                   >
                     <CheckCircle2 size={16} className="text-red-500 shrink-0 mt-0.5" />
-                    <span>{pt}</span>
+                    <span>{t(pt)}</span>
                   </li>
                 ))}
               </ul>
@@ -960,7 +941,7 @@ export default function Home() {
                 className="primary-btn !min-h-[46px] !text-sm"
                 href={TICKET_URL}
               >
-                Check Tickets <ArrowRight size={16} />
+                {t("Check Tickets ")}<ArrowRight size={16} />
               </a>
             </div>
           </div>

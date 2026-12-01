@@ -1,4 +1,6 @@
 "use client";
+import { t, useLanguage } from "../language";
+
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -43,6 +45,7 @@ function routePath(points: Point[]) {
 type City = (typeof cities)[number];
 
 function DistanceHighlight({ distance, city }: { distance: number; city: string }) {
+  useLanguage();
   const [shown, setShown] = useState(distance);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -56,12 +59,12 @@ function DistanceHighlight({ distance, city }: { distance: number; city: string 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [distance]);
-  return <div className="journey-distance-hero" aria-label={`${city} to the venue, approximately ${distance} kilometres straight line`}>
+  return <div className="journey-distance-hero" aria-label={t(`${city} to the venue, approximately ${distance} kilometres straight line`)}>
     <div className="journey-distance-orbit" aria-hidden="true" />
-    <span className="journey-distance-origin">From {city} to your next connection</span>
-    <div className="journey-distance-number" aria-hidden="true"><span>~</span>{shown}<small>km</small></div>
-    <p>See you in Daegu.</p>
-    <small>City centre to campus · straight-line distance<br />Check directions for travel distance and time.</small>
+    <span className="journey-distance-origin">{t("From ")}{t(city)} {t("to your next connection")}</span>
+    <div className="journey-distance-number" aria-hidden="true"><span>~</span>{t(shown)}<small>{t("km")}</small></div>
+    <p>{t("See you in Daegu.")}</p>
+    <small>{t("City centre to campus · straight-line distance")}<br />{t("Check directions for travel distance and time.")}</small>
   </div>;
 }
 
@@ -90,6 +93,7 @@ function RouteAnimation({ path, mode }: { path: string; mode: Mode }) {
 }
 
 function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: number }) {
+  useLanguage();
   const { color } = modes[mode];
   const stops = mode === "train" ? city.railVia : city.roadVia;
   const points = mode === "car" ? [city.point, ...stops, venue.point] : [city.point, ...stops, dongdaegu, venue.point];
@@ -100,7 +104,7 @@ function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: nu
   const originLabelX = startX + (originOnLeft ? -13 : 13);
 
   return (
-    <svg className="journey-map-svg" viewBox="0 53 460 485" role="img" aria-label={`Illustrative ${modes[mode].label.toLowerCase()} route from ${city.name} to Yeungjin University in Daegu`}>
+    <svg className="journey-map-svg" viewBox="0 53 460 485" role="img" aria-label={t(`Illustrative ${modes[mode].label.toLowerCase()} route from ${city.name} to Yeungjin University in Daegu`)}>
       <defs>
         <pattern id="journey-grid" width="42" height="42" patternUnits="userSpaceOnUse">
           <path d="M42 0H0V42" fill="none" stroke="#a6b8d0" strokeOpacity=".10" />
@@ -117,14 +121,14 @@ function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: nu
           fillRule="evenodd" stroke={id === "KOR" ? "#53647a" : "#37485d"} strokeWidth=".9" />
       ))}
       <g fill="#8f9eb1" fontSize="11" letterSpacing="2">
-        <text x="48" y="218">YELLOW</text>
-        <text x="61" y="234">SEA</text>
-        <text x="391" y="168">EAST</text>
-        <text x="397" y="184">SEA</text>
-        <text x="68" y="512" letterSpacing="1">JEJU</text>
+        <text x="48" y="218">{t("YELLOW")}</text>
+        <text x="61" y="234">{t("SEA")}</text>
+        <text x="391" y="168">{t("EAST")}</text>
+        <text x="397" y="184">{t("SEA")}</text>
+        <text x="68" y="512" letterSpacing="1">{t("JEJU")}</text>
       </g>
       <g transform="translate(423 82)" fill="#bdc7d5" textAnchor="middle">
-        <text y="-7" fontSize="12">N</text>
+        <text y="-7" fontSize="12">{t("N")}</text>
         <path d="M0 1 5 14 0 11 -5 14Z" />
       </g>
       <path d={path} fill="none" stroke="#080e18" strokeWidth="9" strokeLinecap="round" />
@@ -136,15 +140,16 @@ function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: nu
       <RouteAnimation key={`${city.name}-${mode}-${replay}`} path={path} mode={mode} />
       <circle cx={startX} cy={startY} r="6" fill={color} stroke="#111927" strokeWidth="2" />
       <text className="journey-map-label" x={originLabelX} y={startY + 4} fill={color}
-        textAnchor={originOnLeft ? "end" : "start"}>{city.name}</text>
+        textAnchor={originOnLeft ? "end" : "start"}>{t(city.name)}</text>
       <circle className="journey-destination-pulse" cx={venueX} cy={venueY} r="12" fill="#f65569" opacity=".23" />
       <circle cx={venueX} cy={venueY} r="6" fill="#ff7c8c" stroke="#121a27" strokeWidth="2" />
-      <text className="journey-map-label" x={venueX + 15} y={venueY + 4} fill="#ff9ca7">Daegu</text>
+      <text className="journey-map-label" x={venueX + 15} y={venueY + 4} fill="#ff9ca7">{t("Daegu")}</text>
     </svg>
   );
 }
 
 export default function RoutePlanner() {
+  useLanguage();
   const [city, setCity] = useState(cities[0]);
   const [mode, setMode] = useState<Mode>("train");
   const [replay, setReplay] = useState(0);
@@ -167,34 +172,34 @@ export default function RoutePlanner() {
       <div className="journey-wrap">
         <section className="journey-intro">
           <div>
-            <h2 id="travel-heading">Plan your trip<br className="journey-heading-break" /> to <em>Daegu.</em></h2>
-            <p>Choose your departure city and how you’re travelling to Yeungjin University.</p>
+            <h2 id="travel-heading">{t("Plan your trip")}<br className="journey-heading-break" /> {t("to ")}<em>{t("Daegu.")}</em></h2>
+            <p>{t("Choose your departure city and how you’re travelling to Yeungjin University.")}</p>
           </div>
-          <div className="journey-event"><MapPin size={19} /><span>Bokhyeon Campus, Daegu<small>13 December 2026</small></span></div>
+          <div className="journey-event"><MapPin size={19} /><span>{t("Bokhyeon Campus, Daegu")}<small>{t("13 December 2026")}</small></span></div>
         </section>
 
         <AddressPlanner />
 
         <div className="journey-layout">
           <section className="journey-panel journey-controls" aria-labelledby="journey-controls-heading">
-            <h2 id="journey-controls-heading">Plan your journey</h2>
+            <h2 id="journey-controls-heading">{t("Plan your journey")}</h2>
             <div className="journey-choice">
-              <label htmlFor="journey-city">Departure city</label>
+              <label htmlFor="journey-city">{t("Departure city")}</label>
               <select id="journey-city" value={city.name}
                 onChange={(event) => setCity(cities.find((option) => option.name === event.target.value) ?? cities[0])}>
                 {cities.map((option) => (
-                  <option key={option.name} value={option.name}>{option.name} · {option.korean}</option>
+                  <option key={option.name} value={option.name}>{t(option.name)} · {t(option.korean)}</option>
                 ))}
               </select>
             </div>
             <DistanceHighlight key={city.name} city={city.name} distance={distance} />
             <div className="journey-choice" role="group" aria-labelledby="journey-mode-heading">
-              <h3 id="journey-mode-heading">Travel by</h3>
+              <h3 id="journey-mode-heading">{t("Travel by")}</h3>
               <div className="journey-modes">
                 {(Object.keys(modes) as Mode[]).map((option) => {
                   const { Icon, label: modeLabel } = modes[option];
                   return <button key={option} type="button" aria-pressed={option === mode} onClick={() => setMode(option)}>
-                    <Icon size={19} aria-hidden="true" /> {modeLabel}
+                    <Icon size={19} aria-hidden="true" /> {t(modeLabel)}
                   </button>;
                 })}
               </div>
@@ -203,39 +208,38 @@ export default function RoutePlanner() {
 
           <figure className="journey-panel journey-map">
             <figcaption className="journey-map-heading">
-              <span>{city.name} <ArrowRight size={16} /> Daegu</span>
+              <span>{t(city.name)} <ArrowRight size={16} /> {t("Daegu")}</span>
               <button type="button" className="journey-replay" onClick={() => setReplay((count) => count + 1)}>
-                <RotateCcw size={15} /> Replay
-              </button>
+                <RotateCcw size={15} /> {t("Replay ")}</button>
             </figcaption>
             <JourneyMap city={city} mode={mode} replay={replay} />
-            <div className="journey-map-footer"><span><i /> {label} route preview</span><span>Illustrative map</span></div>
+            <div className="journey-map-footer"><span><i /> {t(label)} {t("route preview")}</span><span>{t("Illustrative map")}</span></div>
           </figure>
 
           <section className="journey-panel journey-itinerary" aria-labelledby="journey-itinerary-heading">
             <div className="journey-itinerary-title" aria-live="polite">
-              <div><p>{label}</p><h2 id="journey-itinerary-heading">{city.name} to Daegu</h2></div>
+              <div><p>{t(label)}</p><h2 id="journey-itinerary-heading">{t(city.name)} {t("to Daegu")}</h2></div>
             </div>
             <ol key={`${city.name}-${mode}`} className="journey-steps">
               {mode === "train" && <>
-                <li><strong>Take the train from {city.name}</strong><p>{city.rail}</p></li>
-                <li><strong>Transfer at Dongdaegu Station</strong><p>Take a taxi or follow the <a href={campusDirections}>university’s local bus directions</a> to campus.</p></li>
+                <li><strong>{t("Take the train from ")}{t(city.name)}</strong><p>{t(city.rail)}</p></li>
+                <li><strong>{t("Transfer at Dongdaegu Station")}</strong><p>{t("Take a taxi or follow the ")}<a href={campusDirections}>{t("university’s local bus directions")}</a> {t("to campus.")}</p></li>
               </>}
               {mode === "bus" && <>
-                <li><strong>Find a coach to Daegu</strong><p>{city.busConnection ?? `Search from ${city.terminal} to Dongdaegu Bus Terminal for your travel date.`}</p></li>
-                <li><strong>Continue to Bokhyeon Campus</strong><p>From Dongdaegu Bus Terminal, take a taxi or local bus 937 or 413. Check the current stop and timetable before setting off.</p></li>
+                <li><strong>{t("Find a coach to Daegu")}</strong><p>{t(city.busConnection ?? `Search from ${city.terminal} to Dongdaegu Bus Terminal for your travel date.`)}</p></li>
+                <li><strong>{t("Continue to Bokhyeon Campus")}</strong><p>{t("From Dongdaegu Bus Terminal, take a taxi or local bus 937 or 413. Check the current stop and timetable before setting off.")}</p></li>
               </>}
-              {mode === "car" && <li><strong>Drive from {city.name} to Bokhyeon Campus</strong><p>Set Yeungjin University as your destination and check current traffic and tolls in KakaoMap.</p></li>}
-              <li><strong>Arrive at Yeungjin University</strong><p>Follow the Business Advisor Korea event signs on campus.</p></li>
+              {mode === "car" && <li><strong>{t("Drive from ")}{t(city.name)} {t("to Bokhyeon Campus")}</strong><p>{t("Set Yeungjin University as your destination and check current traffic and tolls in KakaoMap.")}</p></li>}
+              <li><strong>{t("Arrive at Yeungjin University")}</strong><p>{t("Follow the Business Advisor Korea event signs on campus.")}</p></li>
             </ol>
             <div className="journey-actions">
               <a className="journey-directions" href={kakaoRoute(city, mode)} target="_blank" rel="noreferrer">
-                {mode === "car" ? "Driving directions" : "Transit directions"} <ArrowUpRight size={16} />
+                {t(mode === "car" ? "Driving directions" : "Transit directions")} <ArrowUpRight size={16} />
               </a>
-              {mode === "train" && <a href={trainTickets} target="_blank" rel="noreferrer">KORAIL <ArrowUpRight size={14} /></a>}
+              {mode === "train" && <a href={trainTickets} target="_blank" rel="noreferrer">{t("KORAIL ")}<ArrowUpRight size={14} /></a>}
               {mode === "bus" && <>
-                <a href={expressBusTickets} target="_blank" rel="noreferrer">KOBUS <ArrowUpRight size={14} /></a>
-                <a href={intercityBusTickets} target="_blank" rel="noreferrer">Tmoney <ArrowUpRight size={14} /></a>
+                <a href={expressBusTickets} target="_blank" rel="noreferrer">{t("KOBUS ")}<ArrowUpRight size={14} /></a>
+                <a href={intercityBusTickets} target="_blank" rel="noreferrer">{t("Tmoney ")}<ArrowUpRight size={14} /></a>
               </>}
             </div>
           </section>
@@ -244,13 +248,13 @@ export default function RoutePlanner() {
         <section className="journey-panel journey-venue" aria-labelledby="journey-venue-heading">
           <div className="journey-venue-icon"><MapPin size={23} /></div>
           <div>
-            <h2 id="journey-venue-heading">Yeungjin University <span>· Bokhyeon Campus</span></h2>
-            <p lang="ko">{venue.address}</p>
-            <span className="journey-copy-status" role="status">{copyMessage}</span>
+            <h2 id="journey-venue-heading">{t("Yeungjin University ")}<span>{t("· Bokhyeon Campus")}</span></h2>
+            <p lang="ko">{t(venue.address)}</p>
+            <span className="journey-copy-status" role="status">{t(copyMessage)}</span>
           </div>
           <div className="journey-venue-actions">
-            <a href={campusDirections} target="_blank" rel="noreferrer">Campus directions <ArrowUpRight size={15} /></a>
-            <button type="button" onClick={copyAddress}>{copyMessage === "Address copied" ? <Check size={16} /> : <Copy size={16} />} Copy address</button>
+            <a href={campusDirections} target="_blank" rel="noreferrer">{t("Campus directions ")}<ArrowUpRight size={15} /></a>
+            <button type="button" onClick={copyAddress}>{t(copyMessage === "Address copied" ? <Check size={16} /> : <Copy size={16} />)} {t("Copy address")}</button>
           </div>
         </section>
       </div>

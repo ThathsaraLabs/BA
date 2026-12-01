@@ -1,4 +1,6 @@
 "use client";
+import { t, useLanguage } from "../language";
+
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Bus, CarFront, TrainFront } from "lucide-react";
@@ -18,6 +20,7 @@ const options = [
 ] as const;
 
 export default function AddressPlanner() {
+  useLanguage();
   const [address, setAddress] = useState("");
   const [matches, setMatches] = useState<Place[]>([]);
   const [origin, setOrigin] = useState<Place>();
@@ -53,52 +56,51 @@ export default function AddressPlanner() {
 
   return (
     <section className="journey-panel address-planner" aria-labelledby="address-planner-heading">
-      <h3 id="address-planner-heading">Start from your address</h3>
+      <h3 id="address-planner-heading">{t("Start from your address")}</h3>
       <form onSubmit={search}>
-        <label htmlFor="travel-address">Korean address or nearby station</label>
+        <label htmlFor="travel-address">{t("Korean address or nearby station")}</label>
         <div className="address-search-row">
-          <input id="travel-address" placeholder="예: 부산역" value={address} readOnly={loading}
+          <input id="travel-address" placeholder={t("예: 부산역")} value={address} readOnly={loading}
             onChange={(event) => {
               setAddress(event.target.value);
               setMatches([]);
               setOrigin(undefined);
               setMessage("");
             }} required maxLength={180} />
-          <button disabled={loading || !address.trim()}>{loading ? "Searching…" : "Find routes"}</button>
+          <button disabled={loading || !address.trim()}>{t(loading ? "Searching…" : "Find routes")}</button>
         </div>
       </form>
-      <p role="status">{message}</p>
+      <p role="status">{t(message)}</p>
       {matches.length > 0 && !origin && (
         <ul className="address-matches">
           {matches.map((place, index) => (
-            <li key={index}><button type="button" onClick={() => { setOrigin(place); setMessage(""); }}>{place.name}</button></li>
+            <li key={index}><button type="button" onClick={() => { setOrigin(place); setMessage(""); }}>{t(place.name)}</button></li>
           ))}
         </ul>
       )}
       {origin && (
         <div className="address-results" aria-live="polite">
           <div className="address-summary">
-            <div><strong>{origin.name}</strong><p>To Yeungjin University, Bokhyeon Campus</p></div>
-            <div><strong>{straightLineKm(origin.point, venue.point)} km</strong><p>Straight-line distance</p></div>
+            <div><strong>{t(origin.name)}</strong><p>{t("To Yeungjin University, Bokhyeon Campus")}</p></div>
+            <div><strong>{straightLineKm(origin.point, venue.point)} {t("km")}</strong><p>{t("Straight-line distance")}</p></div>
           </div>
           <div className="address-options">
             {options.map(({ mode, title, Icon, tip }) => (
               <article key={mode}>
-                <h4><Icon size={19} aria-hidden="true" />{title}</h4>
-                <p>{tip}</p>
+                <h4><Icon size={19} aria-hidden="true" />{t(title)}</h4>
+                <p>{t(tip)}</p>
                 <a href={kakaoRoute(origin, mode)} target="_blank" rel="noreferrer">
-                  {mode === "car" ? "Driving route" : "Transit routes"} <ArrowUpRight size={15} aria-hidden="true" />
-                  <span className="sr-only"> for {title} in KakaoMap</span>
+                  {t(mode === "car" ? "Driving route" : "Transit routes")} <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="sr-only"> {t("for ")}{t(title)} {t("in KakaoMap")}</span>
                 </a>
               </article>
             ))}
           </div>
           <button className="address-change" type="button" onClick={() => { setOrigin(undefined); setMessage("Choose your starting point."); }}>
-            Change starting point
-          </button>
+            {t("Change starting point ")}</button>
         </div>
       )}
-      <small className="address-credit">Address data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+      <small className="address-credit">{t("Address data © ")}<a href="https://www.openstreetmap.org/copyright">{t("OpenStreetMap contributors")}</a></small>
     </section>
   );
 }

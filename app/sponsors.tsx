@@ -1,3 +1,5 @@
+"use client";
+import { t, useLanguage } from "./language";
 import { sitePath } from "./site-path";
 
 const groups = [
@@ -16,18 +18,19 @@ const groups = [
 ];
 
 export default function Sponsors() {
+  useLanguage();
   return (
     <section id="sponsors" className="section sponsors-section" aria-labelledby="sponsors-heading">
-      <h2 id="sponsors-heading">Sponsors</h2>
+      <h2 id="sponsors-heading">{t("Sponsors")}</h2>
       {groups.map((group, index) => (
         <div className={index === 0 ? "sponsor-group sponsor-group-primary" : "sponsor-group"} key={group.title}>
           <div className="sponsor-grid">
             {group.items.map((sponsor) => (
               <article className="sponsor-card" key={sponsor.name}>
-                <div className="sponsor-mark mx-auto flex w-fit max-w-full items-center justify-center rounded-lg bg-white p-3"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt="" loading="lazy" /></div>
-                <h4>{sponsor.name}</h4>
-                <p>{sponsor.role}</p>
-                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name + " on Facebook"}>Facebook ↗</a>}
+                <div className="sponsor-mark mx-auto flex w-fit max-w-full items-center justify-center rounded-lg bg-white p-3"><img src={sitePath("/images/sponsors/" + sponsor.image + ".webp")} alt={t("")} loading="lazy" /></div>
+                <h4>{t(sponsor.name)}</h4>
+                <p>{t(sponsor.role)}</p>
+                {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" aria-label={sponsor.name + " on Facebook"}>{t("Facebook ↗")}</a>}
               </article>
             ))}
           </div>

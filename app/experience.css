@@ -828,3 +828,53 @@ html[data-theme="light"] .experience .stats div > span { color: #4c5360; }
 .experience .programme-intro h2 .programme-title-accent { color: #e62842; }
 html[data-theme="light"] .experience .programme-intro h2 { color: #182436; }
 html[data-theme="light"] .experience .programme-intro h2 .programme-title-accent { color: #c50c2d; }
+
+.experience .language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #d2b69280;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  flex: none;
+}
+.language-toggle button {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+}
+.language-toggle button[aria-pressed="true"] { background: #c90a30; color: #fff; }
+html[lang="si"] .experience :is(h1,h2,h3,h4) { line-height: 1.4; letter-spacing: 0; }
+html[lang="si"] .experience :is(p,li,button,a,span) { letter-spacing: normal; }
+html[lang="si"] .experience .nav-links { gap: clamp(12px, 1.5vw, 24px); }
+html[lang="si"] .experience .hero-manifesto span { font-size: clamp(12px, 1.7vw, 22px); }
+html[data-theme="light"] .experience .language-toggle { background: #fffaf1; color: #182436; }
+@media (max-width: 600px) {
+  .experience .nav-shell { padding-inline: 12px; gap: 8px; }
+  .experience .language-toggle button { padding-inline: 7px; font-size: 12px; min-height: 36px; }
+  .experience .nav-utilities { gap: 6px; }
+  .experience .summit-nav-brand { max-width: 140px; }
+  .experience .nav-organizer { display: none; }
+}
+
+@media (max-width: 600px) {
+  .experience .nav-shell { height: auto; min-height: 112px; flex-wrap: wrap; padding-block: 8px; }
+  .experience .header-branding { width: 100%; max-width: none; justify-content: space-between; flex-wrap: nowrap; }
+  .experience .header-branding .summit-nav-brand { max-width: none; }
+  .experience .header-presenter { margin-left: 0; }
+  .experience .nav-utilities { width: 100%; }
+  .experience .menu-toggle { margin-left: auto; }
+  .experience .nav-links { top: 100%; max-height: calc(100svh - 125px); overflow-y: auto; }
+  .experience .hero-copy { padding-top: 138px; }
+}
+@media (min-width: 1151px) and (max-width: 1500px) {
+  .experience .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: #0b101bf5; padding: 22px; }
+  .experience .nav-links.open { display: flex; }
+  .experience .menu-toggle { display: inline-flex; }
+}

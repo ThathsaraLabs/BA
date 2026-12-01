@@ -1,4 +1,6 @@
 "use client";
+import { t, useLanguage } from "./language";
+
 
 import { sitePath } from "./site-path";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +17,7 @@ const haversine = Math.sin(deltaLat / 2) ** 2
 const routeDistanceKm = Math.round(6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine)));
 
 export default function InteractiveGlobe() {
+  useLanguage();
   const stage = useRef<HTMLDivElement>(null);
   const sphere = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -227,19 +230,19 @@ export default function InteractiveGlobe() {
   return (
     <div className="globe-stage" data-reveal ref={stage}>
       <div className="globe-overlay-info">
-        <span className="globe-route-caption">Colombo <span>↗</span> Daegu</span>
-        <p className="text-xs text-neutral-400 mt-1">Two countries. One shared ambition.</p>
+        <span className="globe-route-caption">{t("Colombo ")}<span>↗</span> {t("Daegu")}</span>
+        <p className="text-xs text-neutral-400 mt-1">{t("Two countries. One shared ambition.")}</p>
       </div>
       <div className="globe-view" data-ready={ready}>
         {!ready && (
           <div className="globe-static">
-            <img src={sitePath("/images/asia-globe-blue-marble.webp")} width={asiaGlobe.width} height={asiaGlobe.height} loading="lazy" alt="" />
+            <img src={sitePath("/images/asia-globe-blue-marble.webp")} width={asiaGlobe.width} height={asiaGlobe.height} loading="lazy" alt={t("")} />
             <svg className="globe-route-motion" viewBox={`0 0 ${asiaGlobe.width} ${asiaGlobe.height}`} aria-hidden="true">
               <path className="globe-route-base" d={asiaGlobe.route} />
             </svg>
             {cities.map(({ id, name, x, y }) => (
               <div key={id} className={`globe-city-label globe-city-label--${id}`} style={{ left: `${x / asiaGlobe.width * 100}%`, top: `${y / asiaGlobe.height * 100}%` }}>
-                <i aria-hidden="true" /><span>{name}</span>
+                <i aria-hidden="true" /><span>{t(name)}</span>
               </div>
             ))}
           </div>
@@ -249,15 +252,15 @@ export default function InteractiveGlobe() {
           ref={sphere}
           role="region"
           tabIndex={ready ? 0 : -1}
-          aria-label="Interactive 3D Earth, Colombo to Daegu"
+          aria-label={t("Interactive 3D Earth, Colombo to Daegu")}
           aria-describedby="globe-controls"
           aria-hidden={!ready}
           data-lenis-prevent
         >
           <canvas ref={canvas} className="globe-map-canvas" aria-hidden="true" />
-          <div ref={distanceLabel} className="globe-path-distance" aria-label={`Colombo to Daegu, approximately ${routeDistanceKm.toLocaleString("en-US")} kilometres great-circle distance`}>
-            <strong aria-hidden="true">~{distance.toLocaleString("en-US")} <span>km</span></strong>
-            <small>Colombo ↔ Daegu</small>
+          <div ref={distanceLabel} className="globe-path-distance" aria-label={t(`Colombo to Daegu, approximately ${routeDistanceKm.toLocaleString("en-US")} kilometres great-circle distance`)}>
+            <strong aria-hidden="true">~{distance.toLocaleString("en-US")} <span>{t("km")}</span></strong>
+            <small>{t("Colombo ↔ Daegu")}</small>
           </div>
           <svg className="globe-route-motion" viewBox="-1 -1 2 2" aria-hidden="true">
             <path className="globe-route-base" ref={path} />
@@ -267,7 +270,7 @@ export default function InteractiveGlobe() {
           </svg>
           {cities.map(({ id, name }, i) => (
             <div key={id} ref={(el) => { markers.current[i] = el; }} className={`globe-city-label globe-city-label--${id}`} aria-hidden="true">
-              <i /><span>{name}</span>
+              <i /><span>{t(name)}</span>
             </div>
           ))}
         </div>
@@ -275,13 +278,12 @@ export default function InteractiveGlobe() {
       <div className="globe-plinth" aria-hidden="true" />
       <div className="globe-hint-pill">
         <span id="globe-controls" className="globe-controls">
-          {ready ? "Drag to rotate" : status === "unavailable" ? "3D view unavailable" : "Loading 3D globe…"}
-          <span className="sr-only">. Arrow keys rotate the globe. Home resets the view.</span>
+          {t(ready ? "Drag to rotate" : status === "unavailable" ? "3D view unavailable" : "Loading 3D globe…")}
+          <span className="sr-only">{t(". Arrow keys rotate the globe. Home resets the view.")}</span>
         </span>
-        <button type="button" className="globe-reset-btn" onClick={() => reset.current?.()} disabled={!ready}>Reset view</button>
+        <button type="button" className="globe-reset-btn" onClick={() => reset.current?.()} disabled={!ready}>{t("Reset view")}</button>
         <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" className="globe-credit">
-          Imagery: NASA Earth Observatory
-        </a>
+          {t("Imagery: NASA Earth Observatory ")}</a>
       </div>
     </div>
   );
