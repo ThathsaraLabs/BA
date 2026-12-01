@@ -11,7 +11,7 @@ import AddressPlanner from "./address-planner";
 import boundary from "./korea-boundary.json";
 import {
   campusDirections, cities, dongdaegu, expressBusTickets, intercityBusTickets,
-  kakaoRoute, straightLineKm, trainTickets, venue,
+  kakaoRoute, segmentKm, trainTickets, venue,
   type Mode, type Point,
 } from "./route-data";
 
@@ -44,7 +44,7 @@ function routePath(points: Point[]) {
 
 type City = (typeof cities)[number];
 
-function DistanceHighlight({ distance, city }: { distance: number; city: string }) {
+function DistanceHighlight({ distance, city, mode }: { distance: number; city: string; mode: Mode }) {
   const isSinhala = useLanguage() === "si";
   const [shown, setShown] = useState(distance);
   useEffect(() => {
@@ -59,12 +59,12 @@ function DistanceHighlight({ distance, city }: { distance: number; city: string 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [distance]);
-  return <div className="journey-distance-hero" aria-label={t(`${city} to the venue, approximately ${distance} kilometres straight line`)}>
+  return <div className="journey-distance-hero" >
     <div className="journey-distance-orbit" aria-hidden="true" />
     <span className="journey-distance-origin">{isSinhala ? `${city} සිට සමුළුව පැවැත්වෙන ස්ථානයට` : `From ${city} to your next connection`}</span>
-    <div className="journey-distance-number" aria-hidden="true"><span>~</span>{t(shown)}<small>{t("km")}</small></div>
-    <p>{t("See you in Daegu.")}</p>
-    <small>{t("City centre to campus · straight-line distance")}<br />{t("Check directions for travel distance and time.")}</small>
+    <div className="journey-distance-number"><span>~</span>{t(shown)}<small>{t("km")}</small></div>
+    <p>{t(modes[mode].label)} · {t("Route estimate")}</p>
+    <small>{t("Estimated from the stops on this illustrative route.")}<br />{t("Check directions for travel distance and time.")}</small>
   </div>;
 }
 
@@ -92,11 +92,9 @@ function RouteAnimation({ path, mode }: { path: string; mode: Mode }) {
   );
 }
 
-function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: number }) {
+function JourneyMap({ city, mode, replay, points }: { city: City; mode: Mode; replay: number; points: Point[] }) {
   useLanguage();
   const { color } = modes[mode];
-  const stops = mode === "train" ? city.railVia : city.roadVia;
-  const points = mode === "car" ? [city.point, ...stops, venue.point] : [city.point, ...stops, dongdaegu, venue.point];
   const path = routePath(points);
   const [startX, startY] = project(city.point);
   const [venueX, venueY] = project(venue.point);
@@ -155,7 +153,9 @@ export default function RoutePlanner() {
   const [replay, setReplay] = useState(0);
   const [copyMessage, setCopyMessage] = useState("");
   const { label, color } = modes[mode];
-  const distance = straightLineKm(city.point, venue.point);
+  const stops = mode === "train" ? city.railVia : city.roadVia;
+  const points = mode === "car" ? [city.point, ...stops, venue.point] : [city.point, ...stops, dongdaegu, venue.point];
+  const distance = Math.round(points.slice(1).reduce((km, point, index) => km + segmentKm(points[index], point), 0));
 
   async function copyAddress() {
     try {
@@ -192,7 +192,7 @@ export default function RoutePlanner() {
                 ))}
               </select>
             </div>
-            <DistanceHighlight key={city.name} city={city.name} distance={distance} />
+            <DistanceHighlight key={city.name + mode} mode={mode} city={city.name} distance={distance} />
             <div className="journey-choice" role="group" aria-labelledby="journey-mode-heading">
               <h3 id="journey-mode-heading">{t("Travel by")}</h3>
               <div className="journey-modes">
@@ -212,7 +212,7 @@ export default function RoutePlanner() {
               <button type="button" className="journey-replay" onClick={() => setReplay((count) => count + 1)}>
                 <RotateCcw size={15} /> {t("Replay ")}</button>
             </figcaption>
-            <JourneyMap city={city} mode={mode} replay={replay} />
+            <JourneyMap points={points} city={city} mode={mode} replay={replay} />
             <div className="journey-map-footer"><span><i /> {t(label)} {t("route preview")}</span><span>{t("Illustrative map")}</span></div>
           </figure>
 

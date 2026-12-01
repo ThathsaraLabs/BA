@@ -197,12 +197,16 @@ export const trainTickets = "https://smart.letskorail.com/ebizbf/EbizBfTicketSea
 export const expressBusTickets = "https://www.kobus.co.kr/main.do";
 export const intercityBusTickets = "https://intercitybuse.tmoney.co.kr/";
 
-export function straightLineKm([lon, lat]: Point, [endLon, endLat]: Point) {
+export function segmentKm([lon, lat]: Point, [endLon, endLat]: Point) {
   const radians = Math.PI / 180;
   const a = Math.sin((endLat - lat) * radians / 2) ** 2
     + Math.cos(lat * radians) * Math.cos(endLat * radians)
     * Math.sin((endLon - lon) * radians / 2) ** 2;
-  return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function straightLineKm(start: Point, end: Point) {
+  return Math.round(segmentKm(start, end));
 }
 
 export function kakaoRoute(city: Pick<City, "korean" | "point">, mode: Mode) {
