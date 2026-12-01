@@ -932,3 +932,25 @@ html[lang="si"] .experience .journey-modes button { flex-wrap: wrap; }
     line-height: 1.45;
   }
 }
+
+html[data-theme="light"] .experience .floating-pill-btn:not(.floating-pill-cta) {
+  background: #eee8de;
+  color: #182436;
+}
+html[data-theme="light"] .experience .floating-pill-btn:not(.floating-pill-cta):hover {
+  background: #e0d6c8;
+}
+html[data-theme="light"] .experience :is(.theme-toggle, .menu-toggle) {
+  color: #182436;
+  border-color: #a49b90;
+}
+html[data-theme="light"] .experience :is(.faq-answer, .schedule-time, .schedule-title) {
+  color: #414a59;
+}
+html[data-theme="light"] .experience .programme-tab-content.dark-card .schedule-row {
+  background: #f6f1e9;
+  border-color: #e2d8ca;
+}
+html[data-theme="light"] .experience .hero .section-label {
+  color: #fffaf0;
+}
