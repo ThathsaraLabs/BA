@@ -993,3 +993,34 @@ html[data-theme="light"] .experience :is(.closing, .partnership) .secondary-btn:
   background: #eee3d4;
 }
 html[data-theme="light"] .experience .closing h2 em { color: #ad1231; }
+
+/* Ivory surfaces and burgundy accents for the light theme. */
+html[data-theme="light"] .experience {
+  --paper: #171f30;
+  --gold: #785129;
+  --light-surface: #fffdf9;
+  --light-line: #d8c9b8;
+  --light-muted: #475264;
+  background: #f7f3ed;
+}
+html[data-theme="light"] .experience :is(.programme, .speakers, .faq, .proof, .partnership, .why) {
+  background: radial-gradient(ellipse at 90% 0%, #f0dfd6, transparent 52%), #f7f3ed;
+}
+html[data-theme="light"] .experience .connection {
+  background: linear-gradient(100deg, #fffaf1fa 12%, #fff8eee8 52%, #f3e3d5a8), url('/images/daegu-interior-v1.webp') center / cover;
+}
+html[data-theme="light"] .experience .connection::before { opacity: 0; }
+html[data-theme="light"] .experience :is(.speaker-card, .faq-item, .workshop-topic, .journey-panel) {
+  background: var(--light-surface);
+  border-color: var(--light-line);
+  box-shadow: 0 12px 32px #34221612;
+}
+html[data-theme="light"] .experience .faq-item.open { border-color: #a62b45; }
+html[data-theme="light"] .experience .closing { background: #f2e7da; }
+html[data-theme="light"] .experience .closing-bg {
+  opacity: 1;
+  background-image: linear-gradient(100deg, #fff9f0 12%, #fff8eeeF 54%, #eee0d0a8), url('/images/daegu-portal-v1.webp');
+}
+html[data-theme="light"] .experience .closing-inner > p:not(.section-label) { color: var(--light-muted); }
+html[data-theme="light"] .experience .sponsors-section { background: #f7f3ed; }
+html[data-theme="light"] .experience .summit-footer { background: #eee4d7; }
