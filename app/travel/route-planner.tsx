@@ -45,7 +45,7 @@ function routePath(points: Point[]) {
 type City = (typeof cities)[number];
 
 function DistanceHighlight({ distance, city }: { distance: number; city: string }) {
-  useLanguage();
+  const isSinhala = useLanguage() === "si";
   const [shown, setShown] = useState(distance);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -61,7 +61,7 @@ function DistanceHighlight({ distance, city }: { distance: number; city: string 
   }, [distance]);
   return <div className="journey-distance-hero" aria-label={t(`${city} to the venue, approximately ${distance} kilometres straight line`)}>
     <div className="journey-distance-orbit" aria-hidden="true" />
-    <span className="journey-distance-origin">{t("From ")}{t(city)} {t("to your next connection")}</span>
+    <span className="journey-distance-origin">{isSinhala ? `${city} සිට සමුළුව පැවැත්වෙන ස්ථානයට` : `From ${city} to your next connection`}</span>
     <div className="journey-distance-number" aria-hidden="true"><span>~</span>{t(shown)}<small>{t("km")}</small></div>
     <p>{t("See you in Daegu.")}</p>
     <small>{t("City centre to campus · straight-line distance")}<br />{t("Check directions for travel distance and time.")}</small>
@@ -222,14 +222,14 @@ export default function RoutePlanner() {
             </div>
             <ol key={`${city.name}-${mode}`} className="journey-steps">
               {mode === "train" && <>
-                <li><strong>{t("Take the train from ")}{t(city.name)}</strong><p>{t(city.rail)}</p></li>
+                <li><strong>{isSinhala ? `${city.name} සිට දුම්රියෙන් යාමට` : `Take the train from ${city.name}`}</strong><p>{t(city.rail)}</p></li>
                 <li><strong>{t("Transfer at Dongdaegu Station")}</strong><p>{t("Take a taxi or follow the ")}<a href={campusDirections}>{t("university’s local bus directions")}</a> {t("to campus.")}</p></li>
               </>}
               {mode === "bus" && <>
                 <li><strong>{t("Find a coach to Daegu")}</strong><p>{t(city.busConnection ?? `Search from ${city.terminal} to Dongdaegu Bus Terminal for your travel date.`)}</p></li>
                 <li><strong>{t("Continue to Bokhyeon Campus")}</strong><p>{t("From Dongdaegu Bus Terminal, take a taxi or local bus 937 or 413. Check the current stop and timetable before setting off.")}</p></li>
               </>}
-              {mode === "car" && <li><strong>{t("Drive from ")}{t(city.name)} {t("to Bokhyeon Campus")}</strong><p>{t("Set Yeungjin University as your destination and check current traffic and tolls in KakaoMap.")}</p></li>}
+              {mode === "car" && <li><strong>{isSinhala ? `${city.name} සිට Bokhyeon පරිශ්‍රයට වාහනයෙන් යාමට` : `Drive from ${city.name} to Bokhyeon Campus`}</strong><p>{t("Set Yeungjin University as your destination and check current traffic and tolls in KakaoMap.")}</p></li>}
               <li><strong>{t("Arrive at Yeungjin University")}</strong><p>{t("Follow the Business Advisor Korea event signs on campus.")}</p></li>
             </ol>
             <div className="journey-actions">
