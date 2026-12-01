@@ -965,3 +965,31 @@ html[data-theme="light"] .experience .faq-question:focus-visible {
   outline: 2px solid #a30d30;
   outline-offset: -4px;
 }
+
+html[data-theme="light"] .experience :is(
+  .closing-inner > p:not(.section-label),
+  .speakers-head > p,
+  .partnership-copy > p,
+  .programme-bottom > span,
+  .programme-details summary,
+  .speaker-rail-controls > span,
+  .speaker-rail-controls b,
+  .globe-credit
+) { color: #414a59; }
+html[data-theme="light"] .experience .closing .contact-line {
+  border-color: #aca198;
+}
+html[data-theme="light"] .experience .closing .contact-line a {
+  color: #573c29;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+html[data-theme="light"] .experience :is(.closing, .partnership) .secondary-btn {
+  background: #fffaf3;
+  color: #182436;
+  border-color: #84776c;
+}
+html[data-theme="light"] .experience :is(.closing, .partnership) .secondary-btn:hover {
+  background: #eee3d4;
+}
+html[data-theme="light"] .experience .closing h2 em { color: #ad1231; }
