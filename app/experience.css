@@ -878,3 +878,19 @@ html[data-theme="light"] .experience .language-toggle { background: #fffaf1; col
   .experience .nav-links.open { display: flex; }
   .experience .menu-toggle { display: inline-flex; }
 }
+
+.workshop-summary { margin: 36px 0 44px; }
+.workshop-summary-intro { max-width: 820px; }
+.workshop-summary-intro h3 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 36px); line-height: 1.25; color: var(--paper); }
+.workshop-summary-intro p, .workshop-topic > p, .workshop-summary-outcome { color: #bfc6d1; font-size: 15px; line-height: 1.75; }
+.workshop-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.workshop-topic { border: 1px solid #d2b69235; border-radius: 12px; padding: clamp(20px, 3vw, 30px); background: #111722; }
+.workshop-topic h4 { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.35; color: #fff8ee; }
+.workshop-topic .workshop-topic-speaker { color: #f08496; font-size: 13px; margin: 10px 0 15px; }
+.workshop-topic p:last-child { margin-bottom: 0; }
+.workshop-summary-outcome { max-width: 820px; border-left: 2px solid #e62842; padding-left: 18px; margin-top: 24px; }
+html[data-theme="light"] .workshop-topic { background: #fffaf3; border-color: #c8c0b4; }
+html[data-theme="light"] .workshop-summary :is(h3,h4) { color: #182436; }
+html[data-theme="light"] .workshop-summary p { color: #485263; }
+html[data-theme="light"] .workshop-topic .workshop-topic-speaker { color: #b60a29; }
+@media (max-width: 600px) { .workshop-topic-grid { grid-template-columns: minmax(0, 1fr); } }

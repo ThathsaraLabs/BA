@@ -161,6 +161,29 @@ const programmeData = [
   },
 ];
 
+const workshopTopics = [
+  {
+    "title": "Technology & digital safety",
+    "speaker": "Damindu Welikala",
+    "summary": "Use AI and digital tools productively, explore content creation and digital income opportunities, and recognise online scams that put your accounts and savings at risk."
+  },
+  {
+    "title": "Personal branding & marketing",
+    "speaker": "Wikasitha Weerasinghe",
+    "summary": "Identify your strengths and customer needs, build a credible personal brand, and develop a marketing approach using Product, Price, Place, Promotion and Period."
+  },
+  {
+    "title": "Investment & wealth creation",
+    "speaker": "Rasika Hemantha",
+    "summary": "Understand shares, deposits, Unit Trusts, gold, foreign currency and government securities. Compare risks and income sources, and learn why diversification matters."
+  },
+  {
+    "title": "Financial planning for your return",
+    "speaker": "Viraj Henegedera",
+    "summary": "Plan your budget and remittances, build an emergency fund, and define the savings and income you need before returning to Sri Lanka."
+  }
+];
+
 const outcomes = [
   "Manage overseas income with clear structure and long-term discipline",
   "Understand investment choices and evaluate real risks accurately",
@@ -477,6 +500,23 @@ export default function Home() {
             {t("Your next chapter")}<br /><span className="programme-title-accent">{t("starts here.")}</span>
           </h2>
         </div>
+
+        <section className="workshop-summary" aria-labelledby="workshop-summary-heading">
+          <div className="workshop-summary-intro" data-reveal>
+            <h3 id="workshop-summary-heading">{t("What the workshop covers")}</h3>
+            <p>{t("Build a practical plan for life after working in South Korea. The workshop connects digital skills, business development, investment awareness and everyday money management with your future in Sri Lanka.")}</p>
+          </div>
+          <div className="workshop-topic-grid">
+            {workshopTopics.map((topic) => (
+              <article className="workshop-topic" key={topic.title} data-reveal>
+                <h4>{t(topic.title)}</h4>
+                <p className="workshop-topic-speaker">{topic.speaker}</p>
+                <p>{t(topic.summary)}</p>
+              </article>
+            ))}
+          </div>
+          <p className="workshop-summary-outcome" data-reveal>{t("Bring the learning together in a personal action plan covering your skills, business idea, investment goals and financial target for returning home.")}</p>
+        </section>
 
         <div className="programme-showcase">
           {programmeData.map((prog) => (
