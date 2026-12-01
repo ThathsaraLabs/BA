@@ -894,3 +894,24 @@ html[data-theme="light"] .workshop-summary :is(h3,h4) { color: #182436; }
 html[data-theme="light"] .workshop-summary p { color: #485263; }
 html[data-theme="light"] .workshop-topic .workshop-topic-speaker { color: #b60a29; }
 @media (max-width: 600px) { .workshop-topic-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.experience .hero-meta .hero-venue {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid #cd5263;
+  border-radius: 8px;
+  background: #261821;
+  color: #fff7f1;
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.experience .hero-meta .hero-venue svg { display: block; flex: none; color: #ff9ca7; }
+.experience .hero-meta .hero-venue:hover { background: #43202d; }
+.experience .hero-meta .hero-venue:focus-visible { outline: 2px solid #fff7f1; outline-offset: 3px; }

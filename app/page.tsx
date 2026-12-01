@@ -452,9 +452,11 @@ export default function Home() {
           <div className="hero-meta">
             <p>
               <CalendarDays size={18} className="text-red-500" /> {t("13 December 2026 ")}</p>
-            <p>
-              <MapPin size={18} className="text-red-500" /> {t(EVENT_VENUE)}
-            </p>
+            <a className="hero-venue" href="#travel">
+              <MapPin size={19} aria-hidden="true" />
+              <span>{t(EVENT_VENUE)}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="hero-actions">
