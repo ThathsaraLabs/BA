@@ -954,3 +954,14 @@ html[data-theme="light"] .experience .programme-tab-content.dark-card .schedule-
 html[data-theme="light"] .experience .hero .section-label {
   color: #fffaf0;
 }
+
+html[data-theme="light"] .experience .faq-intro > p { color: #485263; }
+html[data-theme="light"] .experience .faq-question { color: #182436; }
+html[data-theme="light"] .experience .faq-item:not(.open) .faq-icon {
+  background: #ebe4da;
+  color: #182436;
+}
+html[data-theme="light"] .experience .faq-question:focus-visible {
+  outline: 2px solid #a30d30;
+  outline-offset: -4px;
+}
