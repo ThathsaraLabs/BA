@@ -5,7 +5,7 @@ export default function TravelPage() {
   return (
     <>
       <meta httpEquiv="refresh" content={`0;url=${destination}`} />
-      <main><a href={destination}>Open the Travel Guide</a></main>
+      <main><a href={destination}>ගමන් උපදෙස් බලන්න</a></main>
     </>
   );
 }

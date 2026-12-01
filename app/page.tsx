@@ -522,7 +522,7 @@ export default function Home() {
           {programmeData.map((prog) => (
             <div className="programme-card-shell" data-reveal key={prog.day}>
               <div className="programme-photo-card" onMouseMove={handleCardMouseMove} onMouseLeave={handleCardMouseLeave}>
-                <img src={sitePath("/images/summit-speakers-programme.webp")} alt={"Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala"} width={800} height={437} loading="lazy" />
+                <img src={sitePath("/images/summit-speakers-programme.webp")} alt={t("Business Summit speakers Wikasitha Weerasinghe, Viraj Henegedera, Rasika Hemantha and Damindu Welikala")} width={800} height={437} loading="lazy" />
                 <div className="programme-card-copy">
                   <span className="programme-date">{t("13 December ")}<i /></span>
                   <h3>{t("Business Advisor")}<br />{t("Business Summit")}</h3>
@@ -949,7 +949,7 @@ export default function Home() {
               <h4 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-2">
                 {t("Session Focus ")}</h4>
               <p className="text-lg font-serif italic text-red-400">
-                {t("“")}{t(selectedSpeaker.topic)}{t("&rdquo; ")}</p>
+                {t("“")}{t(selectedSpeaker.topic)}{t("” ")}</p>
             </div>
 
             <div className="mb-5">

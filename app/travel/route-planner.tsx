@@ -149,7 +149,7 @@ function JourneyMap({ city, mode, replay }: { city: City; mode: Mode; replay: nu
 }
 
 export default function RoutePlanner() {
-  useLanguage();
+  const isSinhala = useLanguage() === "si";
   const [city, setCity] = useState(cities[0]);
   const [mode, setMode] = useState<Mode>("train");
   const [replay, setReplay] = useState(0);
@@ -172,7 +172,7 @@ export default function RoutePlanner() {
       <div className="journey-wrap">
         <section className="journey-intro">
           <div>
-            <h2 id="travel-heading">{t("Plan your trip")}<br className="journey-heading-break" /> {t("to ")}<em>{t("Daegu.")}</em></h2>
+            <h2 id="travel-heading">{t("Plan your trip")}<br className="journey-heading-break" /> {isSinhala ? <em>{t("Plan the journey")}</em> : <>to <em>Daegu.</em></>}</h2>
             <p>{t("Choose your departure city and how you’re travelling to Yeungjin University.")}</p>
           </div>
           <div className="journey-event"><MapPin size={19} /><span>{t("Bokhyeon Campus, Daegu")}<small>{t("13 December 2026")}</small></span></div>

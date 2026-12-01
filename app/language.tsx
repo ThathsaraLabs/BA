@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import sinhala from "./sinhala.json";
 
 type Language = "en" | "si";
-let language: Language = "en";
+let language: Language = "si";
 const listeners = new Set<() => void>();
 const translations: Record<string, string> = sinhala;
 
@@ -14,7 +14,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useLanguage() {
-  return useSyncExternalStore(subscribe, () => language, () => "en");
+  return useSyncExternalStore(subscribe, () => language, () => "si");
 }
 
 export function t<T>(value: T): T | string {
@@ -47,8 +47,8 @@ export default function LanguageToggle() {
   const selected = useLanguage();
   useEffect(() => {
     try {
-      setLanguage(localStorage.getItem("ba-language") === "si" ? "si" : "en");
-    } catch { setLanguage("en"); }
+      setLanguage(localStorage.getItem("ba-language") === "en" ? "en" : "si");
+    } catch { setLanguage("si"); }
   }, []);
   return (
     <div className="language-toggle" role="group" aria-label="Language / භාෂාව">
