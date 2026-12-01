@@ -915,3 +915,20 @@ html[data-theme="light"] .workshop-topic .workshop-topic-speaker { color: #b60a2
 .experience .hero-meta .hero-venue svg { display: block; flex: none; color: #ff9ca7; }
 .experience .hero-meta .hero-venue:hover { background: #43202d; }
 .experience .hero-meta .hero-venue:focus-visible { outline: 2px solid #fff7f1; outline-offset: 3px; }
+
+/* Let Sinhala copy wrap naturally within the layouts designed for shorter English copy. */
+html[lang="si"] .experience {
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", Arial, sans-serif;
+}
+html[lang="si"] .experience :is(h1,h2,h3,h4,p,a,button) {
+  overflow-wrap: anywhere;
+}
+html[lang="si"] .experience .connection h2 em { white-space: normal; }
+html[lang="si"] .experience .enterprise-intro h2 em { max-width: 100%; }
+html[lang="si"] .experience .journey-modes button { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  html[lang="si"] .experience :is(.connection, .programme, .enterprise-intro, .speakers, .faq) h2 {
+    font-size: clamp(27px, 7.5vw, 48px);
+    line-height: 1.45;
+  }
+}
