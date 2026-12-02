@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="si" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: 'try { if (localStorage.getItem("ba-theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}' }} /><link rel="preload" as="image" href={sitePath("/images/daegu-portal-v1.webp")} /></head>
+      <head><link rel="preload" as="image" href={sitePath("/images/daegu-portal-v1.webp")} /></head>
       <body className="antialiased">{children}</body>
     </html>
   );

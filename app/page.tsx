@@ -346,13 +346,6 @@ export default function Home() {
     };
   }, []);
 
-  function toggleTheme() {
-    const root = document.documentElement;
-    const theme = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = theme;
-    try { localStorage.setItem("ba-theme", theme); } catch { /* Keep the theme for this visit. */ }
-  }
-
   const scrollTo = (id: string) => {
     setMenuOpen(false);
     const element = document.getElementById(id);
@@ -416,7 +409,6 @@ export default function Home() {
 
         <div className="nav-utilities">
         <LanguageToggle />
-        <button type="button" className="theme-toggle" onClick={toggleTheme}><span className="theme-to-light">{t("☀ Light")}</span><span className="theme-to-dark">{t("☾ Dark")}</span></button>
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
