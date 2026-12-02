@@ -687,6 +687,17 @@ export default function Home() {
       </section>
 
       {/* Why It Matters Section */}
+      <section className="section acknowledgement" aria-labelledby="acknowledgement-heading">
+        <div className="acknowledgement-card">
+          <img src={sitePath("/images/hong-jinwoong.jpeg")} alt="" width={640} height={640} loading="lazy" />
+          <div>
+            <h2 id="acknowledgement-heading">{t("Special Acknowledgement")}</h2>
+            <p className="acknowledgement-name">Hong Jinwoong <span lang="ko">홍진웅</span></p>
+            <p className="acknowledgement-role" lang="en">Event Support Advisor <span lang="ko">행사 지원 자문위원</span></p>
+          </div>
+        </div>
+      </section>
+
       <section className="why section">
         <div className="why-image" data-reveal />
         <div className="why-copy" data-reveal>
