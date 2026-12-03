@@ -10,6 +10,7 @@ const groups = [
   { title: "Secondary sponsors", items: [
     { name: "Seoul Surprises", role: "Official Visa Document Partner", image: "seoul", url: "https://www.facebook.com/share/19jbRodRCi/?mibextid=wwXIfr" },
     { name: "E9 pay Remittance Srilanka", role: "Official Remittance Partner", image: "e9", url: "https://www.facebook.com/share/1DuSpR7xaS/" },
+    { name: "People's Bank", role: "Official Banking Partner", image: "peoples-bank", url: "https://www.facebook.com/share/1SAzkGBzyN/?mibextid=wwXIfr" },
     { name: "Shane Way Solutions", role: "Official Insurance Partner", image: "shane", url: "https://www.facebook.com/share/1BhsHw2jzS/" },
   ] },
   { title: "Supporting sponsor", items: [
@@ -23,7 +24,7 @@ export default function Sponsors() {
     <section id="sponsors" className="section sponsors-section" aria-labelledby="sponsors-heading">
       <h2 id="sponsors-heading">{t("Sponsors")}</h2>
       {groups.map((group, index) => (
-        <div className={index === 0 ? "sponsor-group sponsor-group-primary" : "sponsor-group"} key={group.title}>
+        <div className={index < 2 ? "sponsor-group sponsor-group-two-column" + (index === 0 ? " sponsor-group-primary" : "") : "sponsor-group"} key={group.title}>
           <div className="sponsor-grid">
             {group.items.map((sponsor) => (
               <article className="sponsor-card" key={sponsor.name}>

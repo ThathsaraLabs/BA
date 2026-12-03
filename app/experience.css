@@ -514,7 +514,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 22px);
 }
-.sponsor-group-primary .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sponsor-group-two-column .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sponsor-card {
   display: flex;
   flex-direction: column;
@@ -563,7 +563,7 @@
   .sponsor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .sponsor-grid, .sponsor-group-primary .sponsor-grid { grid-template-columns: 1fr; }
+  .sponsor-grid, .sponsor-group-two-column .sponsor-grid { grid-template-columns: 1fr; }
 }
 
 .sponsors-section .sponsor-card {
