@@ -919,3 +919,18 @@ html[lang="si"] .experience .journey-modes button { flex-wrap: wrap; }
 .sponsors-section .sponsor-group-primary .sponsor-card h4 {
   font-size: clamp(19px, 2vw, 23px);
 }
+
+.sponsors-section .sponsor-group-primary .sponsor-card {
+  min-height: clamp(350px, 34vw, 410px);
+  padding-block: 32px;
+  border-top: 4px solid #e8ba7b;
+  background: radial-gradient(ellipse at top, #50382e, #1d2432 72%);
+  box-shadow: 0 12px 32px #0004;
+}
+.sponsors-section .sponsor-group-primary .sponsor-mark img {
+  max-width: min(100%, 290px);
+  max-height: 190px;
+}
+.sponsors-section .sponsor-group-primary .sponsor-card h4 {
+  font-size: clamp(22px, 2.5vw, 29px);
+}
