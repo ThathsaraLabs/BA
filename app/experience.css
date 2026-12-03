@@ -906,3 +906,16 @@ html[lang="si"] .experience .journey-modes button { flex-wrap: wrap; }
 .acknowledgement-card p span { display: block; }
 .acknowledgement-name span { font-size: .65em; margin-top: 4px; }
 .acknowledgement-role { font-size: clamp(13px, 2vw, 16px); color: #c7cdd8; margin: 10px 0 0; }
+
+.sponsors-section .sponsor-group-primary .sponsor-card {
+  min-height: clamp(290px, 28vw, 350px);
+  padding: 28px 18px 24px;
+  border-color: #d2b69276;
+}
+.sponsors-section .sponsor-group-primary .sponsor-mark img {
+  max-width: min(100%, 245px);
+  max-height: 155px;
+}
+.sponsors-section .sponsor-group-primary .sponsor-card h4 {
+  font-size: clamp(19px, 2vw, 23px);
+}
