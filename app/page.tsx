@@ -385,8 +385,7 @@ export default function Home() {
       <nav className="nav-shell" aria-label={t("Primary navigation")}>
         <div className="header-branding">
           <button className="brand summit-nav-brand" onClick={() => scrollTo("top")} aria-label={t("Business Summit – South Korea, back to top")}>
-            <img src={sitePath("/images/business-advisor-logo.jpeg")} alt={t("Business Advisor")} width={432} height={442} />
-            <span className="header-event-name">{t("Business Summit")}<span className="header-country">{t("South Korea")}</span></span>
+            <span className="nav-summit-wordmark"><img src={sitePath("/summit-favicon.png")} alt="" width={3508} height={2481} /></span>
           </button>
           <a className="header-presenter" href={BOOKING_URL} aria-label={t("By Booking Ministry")}>
             <span>{t("by")}</span>

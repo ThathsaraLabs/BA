@@ -934,3 +934,21 @@ html[lang="si"] .experience .journey-modes button { flex-wrap: wrap; }
 .sponsors-section .sponsor-group-primary .sponsor-card h4 {
   font-size: clamp(22px, 2.5vw, 29px);
 }
+
+.header-branding .nav-summit-wordmark {
+  position: relative;
+  display: block;
+  width: clamp(125px, 16vw, 190px);
+  aspect-ratio: 2748 / 1002;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+}
+.header-branding .summit-nav-brand .nav-summit-wordmark img {
+  position: absolute;
+  left: -13.83%;
+  top: -73.85%;
+  width: 127.66%;
+  max-width: none;
+  height: auto;
+}
